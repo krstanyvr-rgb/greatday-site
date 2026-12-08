@@ -380,3 +380,35 @@ body.intro-on{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.intro-screen{display:none}.js .words .w,.js .split-h .sw{transform:none!important;opacity:1!important}.js .hero .hero-copy .lead,.js .hero .hero-copy .actions{opacity:1!important;transform:none!important}.js [data-wipe]>svg{clip-path:none!important}.js [data-scrubdraw] svg .ln{stroke-dashoffset:0!important}.js [data-rise] svg,.js .huge.slide{transform:none!important}}
 .js [data-lots] .pick{transform:scaleY(0)}
 .js [data-lots].picked .pick{transform:none}
+/* ---- fifth pass: no top line, phone fit, the new opening ---- */
+.progress{display:none}
+html,body{overflow-x:hidden;max-width:100%}
+body{position:relative;overscroll-behavior-x:none}
+main,section,footer,header{max-width:100vw}
+.band,.phero,.hero,.foot{overflow:hidden}
+@media (max-width:860px){.hero-art{margin:24px 0 0}.hero .wrap{width:calc(100% - 40px)}}
+.huge{max-width:100%}
+.intro-screen{background:#081227;animation:none;overflow:hidden}
+.intro-screen.out{animation:introLift 1s cubic-bezier(.76,0,.2,1) forwards}
+.iscene{position:absolute;inset:0;width:100%;height:100%}
+.idawn{opacity:0;animation:fadeIn 2.4s ease .5s forwards}
+.iglow{opacity:0;transform-origin:500px 640px;transform:scale(.5);animation:glowUp 2.4s cubic-bezier(.2,.7,.2,1) .7s forwards}
+.isunwrap{transform:translateY(240px);animation:rise 2.1s cubic-bezier(.2,.75,.2,1) .35s forwards}
+.iray{transform-origin:500px 640px;transform:scale(0);opacity:0;animation:burst2 .8s cubic-bezier(.2,1.3,.4,1) forwards;animation-delay:calc(1.35s + var(--i) * .05s)}
+.irays{transform-origin:500px 640px;animation:turn 60s linear 2s infinite}
+.ifar{animation:fadeOut 2.4s ease .5s forwards}
+.glint{opacity:0;animation:glint 2.6s ease-in-out infinite;animation-delay:calc(1.4s + var(--i) * .12s)}
+.intro-copy{position:absolute;left:50%;top:clamp(70px,16vh,150px);transform:translateX(-50%);width:min(520px,78vw);text-align:center}
+.intro-screen .intro-logo{width:100%;height:auto;opacity:0;transform:translateY(24px) scale(.94);animation:logoIn2 1s cubic-bezier(.2,.8,.2,1) 1.2s forwards;margin:0;filter:drop-shadow(0 6px 24px rgba(8,18,39,.35))}
+.intro-line{margin:14px auto 0;color:var(--cream);font:700 clamp(18px,2.4vw,26px)/1.2 var(--display);font-stretch:112%;letter-spacing:.01em;opacity:0;transform:translateY(12px);animation:logoIn2 .9s cubic-bezier(.2,.8,.2,1) 1.75s forwards}
+.intro-skip{z-index:2}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes glowUp{to{opacity:1;transform:scale(1)}}
+@keyframes burst2{to{transform:scale(1);opacity:1}}
+@keyframes glint{0%,100%{opacity:0}40%,60%{opacity:.85}}
+@keyframes logoIn2{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.intro-screen{display:none!important}}
+.isunwrap{animation:sunUp 2.2s cubic-bezier(.2,.75,.2,1) .35s forwards}
+@keyframes sunUp{to{transform:translateY(-90px)}}
+.iglow{transform-origin:500px 560px}
