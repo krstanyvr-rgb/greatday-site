@@ -515,3 +515,38 @@ def intro_mark():
     return (f'<svg viewBox="0 0 400 230" aria-hidden="true"><defs><clipPath id="hz"><rect x="0" y="0" width="400" height="196"/></clipPath></defs>'
             f'<g clip-path="url(#hz)"><g class="rays">{"".join(rays)}</g><circle class="isun" cx="200" cy="196" r="78" fill="{SUN}"/></g>'
             f'<path class="horizon" d="M20 196H380" stroke="{CREAM}" stroke-width="3" stroke-linecap="round" pathLength="1"/></svg>')
+
+
+def intro_scene():
+    """The opening, made for Great Day: night over the harbour, the North Shore mountains in silhouette,
+    the half sun from the logo rising between them, the sky warming to dawn and the water catching the light."""
+    import math as _m
+    rays = []
+    for i in range(9):
+        a = _m.radians(-168 + i * 156 / 8)
+        cx, cy, r1, r2, half = 500, 640, 120, (300 if i % 2 == 0 else 230), 0.06
+        p1 = (cx + r1 * _m.cos(a - half), cy + r1 * _m.sin(a - half))
+        p2 = (cx + r2 * _m.cos(a), cy + r2 * _m.sin(a))
+        p3 = (cx + r1 * _m.cos(a + half), cy + r1 * _m.sin(a + half))
+        rays.append(f'<path class="iray" style="--i:{i}" d="M{p1[0]:.1f} {p1[1]:.1f}L{p2[0]:.1f} {p2[1]:.1f}L{p3[0]:.1f} {p3[1]:.1f}Z" fill="{SUN}"/>')
+    far = 'M0 650L80 600L150 625L230 560L290 590L360 540L420 585L470 520L500 548L530 515L585 580L650 545L720 590L790 550L870 600L940 575L1000 610V700H0Z'
+    near = 'M0 700L60 670L140 690L210 655L300 690L380 665L440 690L560 690L620 662L700 688L780 660L860 690L930 668L1000 685V700H0Z'
+    shimmer = ''.join(f'<path class="glint" style="--i:{i}" d="M{500 - w} {y}H{500 + w}" stroke="{SUN}" stroke-width="{2.5 if i < 4 else 1.6}" stroke-linecap="round"/>'
+                      for i, (y, w) in enumerate([(718, 150), (738, 120), (760, 170), (784, 90), (810, 130), (840, 70), (872, 110), (906, 60)]))
+    return f'''<svg class="iscene" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081227"/><stop offset=".7" stop-color="#14254A"/><stop offset="1" stop-color="#1B3264"/></linearGradient>
+<linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D3C7C"/><stop offset=".45" stop-color="#6E7FB8"/><stop offset=".68" stop-color="#F6B867"/><stop offset=".72" stop-color="#FFD89A"/></linearGradient>
+<radialGradient id="glow" cx="500" cy="640" r="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".95"/><stop offset=".35" stop-color="#F5B82E" stop-opacity=".45"/><stop offset="1" stop-color="#F5B82E" stop-opacity="0"/></radialGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21396E"/><stop offset="1" stop-color="#0B1630"/></linearGradient>
+<clipPath id="sky"><rect width="1000" height="700"/></clipPath>
+</defs>
+<rect width="1000" height="1000" fill="url(#night)"/>
+<rect class="idawn" width="1000" height="700" fill="url(#dawn)"/>
+<circle class="iglow" cx="500" cy="640" r="420" fill="url(#glow)"/>
+<g clip-path="url(#sky)"><g class="isunwrap"><g class="irays">{"".join(rays)}</g><circle cx="500" cy="640" r="104" fill="{SUN}"/></g></g>
+<path d="{far}" fill="#2A3F73"/><path class="ifar" d="{far}" fill="#22356A"/>
+<path d="{near}" fill="#14254A"/>
+<rect y="700" width="1000" height="300" fill="url(#sea)"/>
+<g class="ishimmer">{shimmer}</g>
+</svg>'''

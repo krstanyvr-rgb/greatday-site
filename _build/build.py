@@ -16,7 +16,7 @@ BASE = 'https://krstanyvr-rgb.github.io/greatday-site/'   # change to https://gr
 EMAIL = 'greatdayconstructionn@gmail.com'
 PHONE, PHONE_TEL = '604 832 9720', '+16048329720'
 FORM = f'https://formsubmit.co/{EMAIL}'
-V = '7'
+V = '8'
 NAV = [('index.html', 'Home'), ('about/index.html', 'About'), ('developments/index.html', 'Developments'),
        ('land/index.html', 'Land Acquisitions'), ('partnerships/index.html', 'Partnerships'), ('contact/index.html', 'Contact')]
 e = html.escape
@@ -58,7 +58,7 @@ def page(path, title, desc, body, current='', noindex=False, schema=None, intro=
 <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav class="nav" id="nav" aria-label="Main">{nav}<a class="btn sun" href="{up}land/index.html">Submit a property</a></nav>
 </div></header>
-{intro_html(up) if intro else ''}<div class="progress" aria-hidden="true"><i></i></div>
+{intro_html(up) if intro else ''}
 <main id="main">'''
     foot = f'''</main>
 <footer class="foot"><div class="wrap">
@@ -80,8 +80,8 @@ def page(path, title, desc, body, current='', noindex=False, schema=None, intro=
 
 
 def intro_html(up):
-    return (f'<div class="intro-screen" id="intro" aria-hidden="true"><div class="intro-stage">{art.intro_mark()}'
-            f'<img class="intro-logo" src="{up}img/logo.webp" alt="" width="720" height="355"></div>'
+    return (f'<div class="intro-screen" id="intro" aria-hidden="true">{art.intro_scene()}'
+            f'<div class="intro-copy"><img class="intro-logo" src="{up}img/logo.webp" alt="" width="720" height="355"><p class="intro-line">Building better days.</p></div>'
             '<button type="button" class="intro-skip" id="introSkip">Skip</button></div>')
 
 
@@ -173,7 +173,7 @@ def home():
 
 <section class="band paper" id="contact"><div class="wrap callus reveal">
   <p class="muted">Talk to Great Day</p>
-  <a class="huge slide" href="tel:{PHONE_TEL}">{PHONE}</a>
+  <a class="huge" href="tel:{PHONE_TEL}">{PHONE}</a>
   <a class="huge small" href="mailto:{EMAIL}">{EMAIL}</a>
   <div class="actions"><a class="btn" href="contact/index.html">Send a message <span class="arr" aria-hidden="true">→</span></a></div>
 </div></section>"""

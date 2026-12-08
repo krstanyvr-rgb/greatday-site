@@ -53,7 +53,7 @@
       setTimeout(startHero, 250);
       setTimeout(function () { intro.remove(); body.classList.remove('intro-on'); }, 950);
     };
-    setTimeout(finish, 2900);
+    setTimeout(finish, 3500);
     var skip = doc.getElementById('introSkip'); if (skip) skip.addEventListener('click', finish);
     intro.addEventListener('click', finish);
   } else {
