@@ -281,3 +281,167 @@ ROLE_ICONS = {
 
 def role_icon(name):
     return f'<svg viewBox="0 0 64 64" aria-hidden="true" class="drawn"><circle cx="46" cy="16" r="9" fill="{SUN}" opacity=".9"/><g class="draw">{_p(ROLE_ICONS[name], 2.2)}</g></svg>'
+
+
+# ---------------------------------------------------------------- 2026-12-07 third pass: one drawing per idea, made for this business
+
+MTN = '#D7DEEC'
+RAIN = '#7F8FB0'
+
+
+def _t(x, y, txt, size=13, anchor='start', weight=600, color=NAVY, cls='lbl'):
+    return f'<text x="{x}" y="{y}" class="{cls}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}" fill="{color}">{txt}</text>'
+
+
+def hero3():
+    """Rain over the North Shore clears and the sun comes up behind a new home. Building better days, literally."""
+    g = 540
+    mountains = (f'<path d="M0 360L90 300L150 330L250 230L300 262L340 214L372 250L404 206L452 268L560 220L660 290L760 240L900 320V420H0Z" fill="{MTN}"/>'
+                 + _p('M0 360L90 300L150 330L250 230L300 262L340 214L372 250L404 206L452 268L560 220L660 290L760 240L900 320', 1.6))
+    snow = f'<path d="M326 228L340 214L356 232L348 230L340 238ZM390 222L404 206L420 228L410 226L404 234Z" fill="#fff"/>'
+    drops = ''.join(f'<line x1="{x}" y1="{y}" x2="{x - 10}" y2="{y + 26}" />' for x, y in
+                    [((i * 53) % 900 + 10, (i * 97) % 420 - 40) for i in range(70)])
+    rain = f'<g class="rain" stroke="{RAIN}" stroke-width="2" stroke-linecap="round" opacity=".55"><g class="fall">{drops}</g><g class="fall b">{drops}</g></g>'
+    cloud = lambda x, y, s, side: (f'<g class="raincloud {side}"><path transform="translate({x} {y}) scale({s})" d="M0 40a24 24 0 0 1 28-32a34 34 0 0 1 64 4a22 22 0 0 1 18 28Z" '
+                                   f'fill="#E4E8F1" stroke="{NAVY}" stroke-width="{1.6 / s:.2f}" stroke-linejoin="round"/></g>')
+    clouds = cloud(80, 40, 2.2, 'l') + cloud(380, 10, 2.6, 'r') + cloud(640, 60, 2.0, 'r')
+    house = hero().split('<g class="draw">', 1)[1].rsplit('</g></svg>', 1)[0]
+    return (f'<svg viewBox="0 0 900 560" role="img" aria-label="Rain over the North Shore mountains clears and the sun rises behind a new home" preserveAspectRatio="xMidYMax meet">'
+            f'<g class="mtns">{mountains}{snow}</g><g class="sunrise">{_sun(560, 236, 118, ray_in=1.2, ray_out=1.5, width=6)}</g>'
+            f'{rain}{clouds}<g class="draw">{house}</g></svg>')
+
+
+def _vancouver_special():
+    """The 1970s Vancouver Special: low roof, upper living floor, balcony across the front, brick below."""
+    g = 360
+    brick = ''.join(f'M434 {y}H646' for y in range(300, 360, 10))
+    return ''.join([
+        f'<path d="M434 {g}V230H646V{g}Z" fill="#EFE7D6"/>',
+        _p('M420 232L540 206L660 232Z'), _p(f'M434 232V{g}M646 232V{g}'),
+        _p('M434 290H646', 2.2), _pc(brick, '#B07A55', 1, True, ' opacity=".6"'),
+        _p('M424 286H656M424 268H656' + ''.join(f'M{x} 268V286' for x in range(430, 656, 14)), 1.4, True),
+        _rect(452, 238, 70, 26), _p('M487 238V264', 1, True), _rect(560, 238, 70, 26), _p('M595 238V264', 1, True),
+        _rect(462, 306, 40, 30), _rect(520, 300, 44, 60), _rect(580, 306, 46, 30),
+        _p(f'M520 {g}l-10 14H574l-10 -14', 1.4, True),
+    ])
+
+
+def _plan_dims():
+    return ''.join([
+        _pc(''.join(f'M{x} 200V360' for x in range(400, 700, 30)) + ''.join(f'M380 {y}H700' for y in range(200, 361, 30)), '#9DB3D9', 1, True, ' opacity=".7"'),
+        _p('M420 220H660V360H420Z', 2.4), _p('M540 220V300M420 300H600M600 300V360M480 300V360', 1.6, True),
+        _p('M420 196V184M660 196V184M420 190H660', 1.4, True), _t(540, 180, '33 ft', 14, 'middle', 700),
+        _p('M690 196l-40 40M690 196l10 -10M650 236l-6 18 18 -6', 1.6, True),
+    ])
+
+
+def build_stages2():
+    g = 360
+    ground = _p(f'M40 {g}H1160', 2.4) + _tree(150, g, 120, 40) + _tree(1040, g, 140, 46)
+    stages = [_vancouver_special(), _plan_dims(), _frame(), _new_house()]
+    st = ''.join(f'<g class="stage" data-stage="{i}">{s}</g>' for i, s in enumerate(stages))
+    return (f'<svg viewBox="40 70 1120 310" role="img" aria-label="An old Vancouver Special, a plan for a 33 foot lot, framing with a crane, and a finished new home" class="drawn">'
+            f'<g class="stage-sun">{_sun(900, 120, 46, n=12, width=4)}</g><g class="draw">{ground}{st}</g></svg>')
+
+
+def concept_elevation():
+    """A side by side home drawn the way an architect presents it, with notes on what we care about."""
+    g = 420
+    body = [
+        f'<path d="M150 {g}V230L300 120L450 230L600 120L750 230V{g}Z" fill="{CREAM}"/>',
+        _p(f'M130 244L300 108L450 228L600 108L770 244'), _p(f'M150 230V{g}M450 228V{g}M750 230V{g}'),
+        _window(190, 260, 110, 150, cols=2, rows=3), _window(600, 260, 110, 150, cols=2, rows=3),
+        _rect(330, 300, 60, 120), _rect(510, 300, 60, 120),
+        _p('M320 296h80M500 296h80', 3), _p('M276 196l24 -34 24 34ZM576 196l24 -34 24 34Z'),
+        _clad(160, 440, 236, g, 14, skip=((186, 304), (326, 394))), _clad(460, 740, 236, g, 14, skip=((506, 574), (596, 714))),
+        _p(f'M60 {g}H840', 2.4),
+    ]
+    notes = [((600, 116), (600, 62), 'middle', 'Roofs that shed West Coast rain'),
+             ((245, 330), (245, 476), 'middle', 'Big windows for grey winter days'),
+             ((540, 340), (510, 476), 'middle', 'A covered entry to come home to'),
+             ((736, 380), (880, 476), 'end', 'Warm wood, honest materials')]
+    lines, labels = [], []
+    for (ax, ay), (lx, ly), anchor, txt in notes:
+        tx = lx - 110 if anchor == 'end' else lx
+        lines.append(_p(f'M{ax} {ay}L{tx} {ly + (8 if ly > ay else -2)}', 1.2, True))
+        lines.append(_pc(f'M{ax - 7} {ay}H{ax + 7}', SUN, 4))
+        labels.append(_t(lx, ly + (26 if ly > ay else -10), txt, 16, anchor, 600))
+    return (f'<svg viewBox="0 20 900 500" role="img" aria-label="Concept elevation of a side by side home with design notes" class="drawn">'
+            f'<g class="draw">{"".join(body)}{"".join(lines)}</g><g class="notes">{"".join(labels)}</g></svg>')
+
+
+def block_map():
+    """A Vancouver block from above: houses on lots between the street and the lane. One lot is waiting."""
+    out, lot_w, x0 = [], 82, 40
+    out.append(_pc('M20 40H780M20 260H780', CREAM, 1, True, ' opacity=".45"'))
+    for i in range(9):
+        x = x0 + i * lot_w
+        out.append(_pc(f'M{x} 60h{lot_w}v180h{-lot_w}Z', CREAM, 1.4))
+        if i == 5:
+            out.append(f'<rect class="pick" x="{x + 4}" y="64" width="{lot_w - 8}" height="172" fill="{SUN}"/>')
+            out.append(_t(x + lot_w / 2, 160, 'Yours?', 14, 'middle', 800, NAVY))
+        else:
+            hw = 50 + (i * 7) % 14
+            out.append(_pc(f'M{x + (lot_w - hw) / 2} 90h{hw}v70h{-hw}Z', CREAM, 1.2, True))
+            if i % 3 != 1:
+                out.append(_pc(f'M{x + 22} 200h38v26h-38Z', CREAM, 1, True, ' opacity=".7"'))
+    return (f'<svg viewBox="0 20 800 270" role="img" aria-label="A block of houses seen from above with one lot highlighted" class="drawn"><g class="draw">{"".join(out)}</g>'
+            + _t(28, 32, 'Lane', 13, 'start', 600, CREAM) + _t(28, 282, 'Street', 13, 'start', 600, CREAM) + '</svg>')
+
+
+def site_plan():
+    """A Vancouver lot seen from above, the way a developer first meets it."""
+    W, H = 122 * 5, 33 * 5   # feet scaled
+    x0, y0 = 70, 70
+    return (f'<svg viewBox="0 0 760 330" role="img" aria-label="Site plan of a 33 by 122 foot lot between the street and the lane" class="drawn"><g class="draw">'
+            + _pc(f'M{x0} {y0}h{W}v{H}h{-W}Z', CREAM, 2.4)
+            + _pc(f'M{x0 + 110} {y0 + 24}h200v{H - 48}h-200Z', CREAM, 1.4, True, ' stroke-dasharray=".02 .015"')
+            + f'<rect class="newfoot" x="{x0 + 90}" y="{y0 + 18}" width="270" height="{H - 36}" fill="{SUN}" opacity=".9"/>'
+            + _pc(f'M{x0 + W - 150} {y0 + 30}h90v{H - 60}h-90Z', SUN, 2, True)
+            + _pc(f'M{x0} {y0 - 26}h{W}M{x0} {y0 - 32}v12M{x0 + W} {y0 - 32}v12', CREAM, 1.2, True)
+            + _pc(f'M{x0 - 26} {y0}v{H}M{x0 - 32} {y0}h12M{x0 - 32} {y0 + H}h12', CREAM, 1.2, True)
+            + _pc(f'M{x0 - 50} {y0 - 10}V{y0 + H + 10}M{x0 + W + 34} {y0 - 10}V{y0 + H + 10}', CREAM, 1, True, ' opacity=".5"')
+            + _pc('M700 40v34M700 40l-8 14M700 40l8 14', CREAM, 1.6, True)
+            + '</g>'
+            + _t(x0 + W / 2, y0 - 34, '122 ft', 13, 'middle', 700, CREAM) + _t(x0 - 36, y0 + H / 2 + 4, '33 ft', 13, 'end', 700, CREAM)
+            + _t(x0 - 56, y0 + H + 40, 'Street', 13, 'start', 600, CREAM) + _t(x0 + W + 40, y0 + H + 40, 'Lane', 13, 'end', 600, CREAM)
+            + _t(x0 + 225, y0 + H / 2 + 5, 'New home', 14, 'middle', 800, NAVY) + _t(x0 + W - 105, y0 + H / 2 + 5, 'Laneway', 13, 'middle', 700, SUN)
+            + _t(700, 90, 'N', 13, 'middle', 800, CREAM) + '</svg>')
+
+
+def project_sign():
+    """The sign that stands on every Vancouver development site. Most of ours is still blank."""
+    rows = [('Developer', 'Great Day Construction', True), ('Architect', '', False), ('General contractor', '', False),
+            ('Structural engineer', '', False), ('Financing', '', False)]
+    out = [f'<rect x="60" y="20" width="480" height="330" fill="#fff"/>', _p('M60 20H540V350H60Z', 2.4), _p('M150 350V430M450 350V430M100 430H500', 2.4)]
+    out.append(f'<rect x="60" y="20" width="480" height="70" fill="{NAVY}"/>')
+    out.append(_t(84, 52, 'COMING SOON', 13, 'start', 800, SUN) + _t(84, 74, 'A new Great Day home', 19, 'start', 800, CREAM))
+    out.append(f'<circle cx="500" cy="55" r="18" fill="{SUN}"/>')
+    for i, (role, name, filled) in enumerate(rows):
+        y = 124 + i * 46
+        out.append(_t(84, y, role.upper(), 11, 'start', 700, '#58627A'))
+        if filled:
+            out.append(_t(84, y + 22, name, 17, 'start', 800))
+        else:
+            out.append(f'<g class="blank" style="--i:{i}">' + _p(f'M84 {y + 18}H380', 1.6, True, ' stroke-dasharray=".015 .015"') + _t(390, y + 22, 'Your name here?', 14, 'start', 600, '#B07A2A', 'lbl hint') + '</g>')
+    return f'<svg viewBox="40 0 520 440" role="img" aria-label="A development site sign with the developer filled in and the partner lines still blank" class="drawn"><g class="draw">{"".join(out)}</g></svg>'
+
+
+def cutaway():
+    """A home cut open: light coming in, people living in it."""
+    g = 400
+    beams = f'<g class="beams"><path d="M560 150L470 300H560L640 150Z" fill="{SUN}" opacity=".25"/><path d="M560 270L470 400H560L640 270Z" fill="{SUN}" opacity=".22"/></g>'
+    body = [
+        f'<path d="M120 {g}V150L330 40L560 150V{g}Z" fill="#fff"/>', beams,
+        _p(f'M100 162L330 30L580 162'), _p(f'M120 150V{g}M560 150V{g}M120 270H560', 2.2),
+        _p('M300 270L380 {0}M300 270h20M318 300h20M336 330h20M354 360h20'.format(g), 1.6, True),
+        _rect(560, 170, 14, 90), _rect(560, 290, 14, 90),
+        _p('M150 400V350H250V400M150 350V330H250V350', 1.6, True),
+        _p('M410 400V360H520V400M410 360H520', 1.6, True), _p('M440 360V340H490V360', 1.2, True),
+        _p('M160 270V230H280V270M160 230c0 -14 10 -22 24 -22', 1.6, True),
+        _p('M420 270V220M440 270V236M470 270V214', 1.2, True),
+        f'<circle cx="200" cy="318" r="9" fill="{NAVY}"/>', _p('M200 327V350M188 338H212', 2.2),
+        f'<circle cx="470" cy="324" r="8" fill="{SUN}"/>', _p('M470 332V360', 2.2),
+        _p(f'M60 {g}H660', 2.4),
+    ]
+    return f'<svg viewBox="40 20 640 400" role="img" aria-label="A cutaway of a two storey home with sunlight coming through the windows" class="drawn"><g class="draw">{"".join(body)}</g></svg>'

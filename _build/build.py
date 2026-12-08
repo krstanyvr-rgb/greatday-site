@@ -16,7 +16,7 @@ BASE = 'https://krstanyvr-rgb.github.io/greatday-site/'   # change to https://gr
 EMAIL = 'greatdayconstructionn@gmail.com'
 PHONE, PHONE_TEL = '604 832 9720', '+16048329720'
 FORM = f'https://formsubmit.co/{EMAIL}'
-V = '2'
+V = '5'
 NAV = [('index.html', 'Home'), ('about/index.html', 'About'), ('developments/index.html', 'Developments'),
        ('land/index.html', 'Land Acquisitions'), ('partnerships/index.html', 'Partnerships'), ('contact/index.html', 'Contact')]
 e = html.escape
@@ -46,7 +46,7 @@ def page(path, title, desc, body, current='', noindex=False, schema=None):
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="{up}img/icon.png"><link rel="apple-touch-icon" href="{up}img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}assets/gd.css?v={V}">
 <script>document.documentElement.classList.add('js')</script>
 {ld}
@@ -62,7 +62,7 @@ def page(path, title, desc, body, current='', noindex=False, schema=None):
     foot = f'''</main>
 <footer class="foot"><div class="wrap">
 <div class="foot-top">
-<div><p class="big">Building <em>better days.</em></p><img src="{up}img/logo.webp" alt="Great Day Construction" width="720" height="355" loading="lazy"></div>
+<div><img class="footlogo" src="{up}img/logo.webp" alt="Great Day Construction" width="720" height="355" loading="lazy"><p class="footline">New homes for the Vancouver area.</p></div>
 <div><h4>Great Day</h4><ul>{''.join(f'<li><a href="{up}{h}">{l}</a></li>' for h, l in NAV)}</ul></div>
 <div><h4>Talk to us</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE_TEL}">{PHONE}</a></li><li>Burnaby, British Columbia</li><li><a href="https://www.instagram.com/greatdayconstruction/" rel="noopener">Instagram</a></li></ul></div>
 </div>
@@ -122,73 +122,55 @@ PARTNERS = [
 ]
 
 
-def build_section(kicker='Our development approach', title='From an old house<br>to a <em>great day.</em>'):
+def build_section():
     labels = ''.join(f'<li data-step="{i}"><b>{t}</b><span>{d}</span></li>' for i, (t, d) in enumerate(STEPS))
     return f"""<section class="band paper" id="approach"><div class="wrap">
-  <div class="reveal"><p class="kicker">{kicker}</p><h2>{title}</h2></div>
-  <div class="buildstrip" data-scrub><div class="buildart">{art.build_stages()}</div>
+  <div class="intro reveal"><h2>Old houses.<br>New homes.</h2><p class="lead">We buy tired homes on good lots and replace them with homes people love.</p></div>
+  <div class="buildstrip" data-scrub><div class="buildart">{art.build_stages2()}</div>
   <div class="stagebar"><i class="fill"></i><ol>{labels}</ol></div></div>
 </div></section>"""
 
 
-def gallery():
-    figs = ''.join(f'<figure class="study"><div class="frame">{art.study(k)}</div><figcaption><b>{t}</b><span class="tag">Inspiration only</span></figcaption></figure>' for k, t in STUDIES)
-    return f'<div class="gallery" id="gallery" tabindex="0" aria-label="Design studies">{figs}</div>'
-
-
-def roles(link=True):
-    tiles = ''.join(f'<li class="role reveal">{art.role_icon(t)}<b>{t}</b><span>{d}</span></li>' for t, d in PARTNERS)
-    up = '../' if link == 'inner' else ''
-    cta = f'<li class="role cta reveal"><a href="{up}partnerships/index.html#talk"><b>Start a conversation</b><span class="arr" aria-hidden="true">→</span></a></li>' if link else ''
-    return f'<ul class="roles eight">{tiles}{cta}</ul>'
-
-
 def home():
     body = f"""
-<section class="hero" id="hero">
+<section class="hero rainy" id="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <h1>Building <em>better days.</em></h1>
+      <h1>Building <span class="swoosh">better days.</span></h1>
       <p class="lead">Thoughtful homes. Beautiful spaces. A brighter future for the places we call home.</p>
-      <div class="actions"><a class="btn" href="#approach">See how we build <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="land/index.html">Bring us a property</a></div>
+      <div class="actions"><a class="btn" href="#approach">How we build <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="land/index.html">Bring us a property</a></div>
     </div>
-    <div class="hero-art">{art.hero2()}</div>
+    <div class="hero-art">{art.hero3()}</div>
   </div>
   <div class="ground" aria-hidden="true"></div>
 </section>
 
-<section class="band" id="vision"><div class="wrap vision">
-  <div class="reveal"><p class="kicker">Our vision</p><p class="statement">Homes that make every day <em>a little brighter.</em></p>
-  <p class="muted" style="margin-top:22px">A Vancouver area residential developer. Our first development is in planning.</p></div>
-  <figure class="street reveal d1">{art.street()}</figure>
-</div></section>
-
 {build_section()}
 
 <section class="band" id="architecture"><div class="wrap">
-  <div class="headrow reveal"><div><p class="kicker">Residential architecture</p><h2>Homes we want <em>to build.</em></h2></div>
-  <div class="gal-nav"><button type="button" data-gal="-1" aria-label="Previous design study">←</button><button type="button" data-gal="1" aria-label="Next design study">→</button></div></div>
-</div>{gallery()}</section>
-
-<section class="band ink" id="land"><div class="wrap split center">
-  <div class="reveal"><p class="kicker">Land acquisition</p><h2>Own a property<br>with <em>potential?</em></h2>
-  <p class="lead muted" style="margin-top:20px">Older homes, larger lots, family properties.</p>
-  <div class="actions"><a class="btn sun" href="land/index.html">Submit your property <span class="arr" aria-hidden="true">→</span></a></div></div>
-  <figure class="reveal d1 landart">{art.land_art()}</figure>
+  <div class="intro reveal"><h2>Made for how<br>Vancouver lives.</h2><p class="muted">A concept elevation, for inspiration only. Not a Great Day project.</p></div>
+  <figure class="concept reveal">{art.concept_elevation()}<figcaption><ul class="notes-list"><li>Roofs that shed West Coast rain</li><li>Big windows for grey winter days</li><li>A covered entry to come home to</li><li>Warm wood, honest materials</li></ul></figcaption></figure>
 </div></section>
 
-<section class="band" id="partnerships"><div class="wrap">
-  <div class="headrow reveal"><div><p class="kicker">Development partnerships</p><h2>Great homes are built <em>together.</em></h2></div>
-  <a class="btn" href="partnerships/index.html">Partner with us <span class="arr" aria-hidden="true">→</span></a></div>
-  {roles()}
+<section class="band ink" id="land"><div class="wrap">
+  <div class="intro reveal"><h2>Got an old house<br>on a good lot?</h2><p class="lead muted">That is exactly what we are looking for.</p></div>
+  <figure class="siteplan reveal">{art.block_map()}</figure>
+  <div class="actions reveal"><a class="btn sun" href="land/index.html">Tell us about your property <span class="arr" aria-hidden="true">→</span></a></div>
 </div></section>
 
-<section class="band paper" id="contact"><div class="wrap contact-grid">
-  <div class="reveal"><p class="kicker">Contact</p><h2>Let’s build<br>something <em>great.</em></h2>
-  <ul class="reach"><li><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><small>Phone</small><a href="tel:{PHONE_TEL}">{PHONE}</a></li></ul></div>
-  <div class="formcard reveal d1">{contact_form(0, 'Website contact')}</div>
+<section class="band" id="partnerships"><div class="wrap signrow">
+  <div class="reveal"><h2>There is room<br>on the sign.</h2><p class="lead">Architects, licensed builders, engineers and lenders. We are building our team now.</p>
+  <div class="actions"><a class="btn" href="partnerships/index.html">Partner with us <span class="arr" aria-hidden="true">→</span></a></div></div>
+  <figure class="sign reveal d1">{art.project_sign()}</figure>
+</div></section>
+
+<section class="band paper" id="contact"><div class="wrap callus reveal">
+  <p class="muted">Talk to Great Day</p>
+  <a class="huge" href="tel:{PHONE_TEL}">{PHONE}</a>
+  <a class="huge small" href="mailto:{EMAIL}">{EMAIL}</a>
+  <div class="actions"><a class="btn" href="contact/index.html">Send a message <span class="arr" aria-hidden="true">→</span></a></div>
 </div></section>"""
-    return page('index.html', 'Great Day Construction | Residential Development in Vancouver', 'Great Day is a Vancouver area residential development company. We acquire properties, design beautiful homes with architects and build with licensed general contractors. Building better days.', body, 'index.html', schema=ORG)
+    return page('index.html', 'Great Day Construction | Residential Development in Vancouver', 'Great Day is a Vancouver area residential development company. We buy older homes on good lots and build beautiful new homes with architects and licensed general contractors. Building better days.', body, 'index.html', schema=ORG)
 
 
 def contact_form(depth, subject):
@@ -200,15 +182,13 @@ def contact_form(depth, subject):
 
 
 def about():
-    commits = [('Thoughtful architecture', 'design'), ('Responsible development', 'acquire'), ('Quality construction', 'develop'), ('Honest progress', 'deliver')]
-    tiles = ''.join(f'<li class="role reveal">{art.icon(k)}<b>{t}</b></li>' for t, k in commits)
     body = f"""
-<section class="phero"><div class="wrap split center"><div><p class="kicker">About Great Day</p><h1>A brighter way<br>to build <em>homes.</em></h1>
-<p class="lead">We acquire properties, design with architects, build with licensed general contractors, sell and reinvest.</p></div>
-<figure class="street">{art.street()}</figure></div></section>
-<section class="band"><div class="wrap"><div class="reveal"><p class="kicker">What guides us</p><h2>Four <em>commitments.</em></h2></div><ul class="roles four">{tiles}</ul>
-<p class="note reveal" style="margin-top:48px">Great Day is new. We have not completed a development yet, and we will show every step honestly as we go.</p></div></section>
-{build_section('How we work', 'Our development <em>process.</em>')}"""
+<section class="phero"><div class="wrap split center"><div><h1>We build homes<br>we would live in.</h1>
+<p class="lead">Great Day buys properties, designs with architects, builds with licensed general contractors, sells and reinvests.</p></div>
+<figure class="cut">{art.cutaway()}</figure></div></section>
+<section class="band"><div class="wrap">
+<ul class="bigwords reveal"><li>Thoughtful architecture</li><li>Responsible development</li><li>Quality construction</li><li>Honest progress</li></ul>
+<p class="note reveal" style="margin-top:48px">Great Day is new. We have not completed a development yet, and we will show every step honestly as we go.</p></div></section>"""
     return page('about/index.html', 'About Great Day Construction | Vancouver Residential Development', 'Great Day acquires properties, designs beautiful homes with architects, builds with licensed general contractors and reinvests in future developments across the Vancouver area.', body, 'about/index.html', schema=ORG)
 
 
@@ -216,19 +196,19 @@ def developments():
     fields = [('Location', 'City and neighbourhood'), ('Development status', 'Upcoming, active or completed'), ('Estimated completion', 'Season and year'), ('Availability', 'Homes available or sold')]
     sections = [('Architectural renderings', 'How the finished home will look'), ('Floor plans', 'Every level, room by room'), ('Construction progress', 'Dated updates from site'), ('Photography', 'Real photos as it is built')]
     body = f'''
-<section class="phero"><div class="wrap"><p class="kicker">Developments</p><h1>Every home,<br>from first line to <em>last key.</em></h1>
+<section class="phero"><div class="wrap"><h1>Developments</h1>
 <p class="lead">Renderings, floor plans, progress and real photos, all in one place.</p>
 <div class="filters" role="group" aria-label="Show developments"><button type="button" aria-pressed="true" data-filter="all">All</button><button type="button" aria-pressed="false" data-filter="upcoming">Upcoming</button><button type="button" aria-pressed="false" data-filter="active">Active</button><button type="button" aria-pressed="false" data-filter="completed">Completed</button></div></div></section>
 <section class="band" style="padding-top:0"><div class="wrap">
   <div id="devlist" class="devlist" aria-live="polite"></div>
   <div class="empty" id="devempty">
-    <div><h3 style="font-size:clamp(28px,3vw,40px)">Our first development<br>is in <em>planning.</em></h3>
+    <div><h3 style="font-size:clamp(28px,3vw,40px)">Our first development<br>is in planning.</h3>
     <p class="muted" style="margin-top:16px">It will appear here the moment it is confirmed.</p>
     <div class="actions"><a class="btn sun" href="../land/index.html">Have a property? Talk to us</a></div></div>
     {art.board()}
   </div>
   <div id="devdetail" class="detail" hidden></div>
-  <div class="reveal" style="margin-top:clamp(64px,8vw,120px)"><p class="kicker">How each development will be presented</p>
+  <div class="reveal" style="margin-top:clamp(64px,8vw,120px)"><h3>What every project page will show</h3>
   <div class="spec" aria-label="Layout preview with no project shown">
     <div class="spec-top"><div class="spec-img">Architectural rendering<br>Layout preview. No project shown.</div>
     <dl class="spec-facts">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in fields)}</dl></div>
@@ -241,14 +221,12 @@ def developments():
 
 def land():
     types = 'Single family home|Older home on a larger lot|Vacant land|Duplex or multiplex|Estate or family property|Other'
-    steps = [('Tell us', 'acquire'), ('We review', 'design'), ('We talk', 'develop'), ('We offer', 'deliver')]
-    tiles = ''.join(f'<li class="role">{art.icon(k)}<b>{t}</b></li>' for t, k in steps)
     body = f"""
-<section class="phero"><div class="wrap split center"><div><p class="kicker">Land acquisitions</p><h1>Your property could start something <em>great.</em></h1>
-<p class="lead">Thinking about selling an older home or land? Tell us about it.</p></div>
-<figure class="landart onpaper">{art.land_art()}</figure></div></section>
-<section class="band" style="padding-top:0"><div class="wrap contact-grid">
-  <div class="reveal"><h2 style="font-size:clamp(32px,4vw,56px)">How it <em>works.</em></h2><ul class="roles two">{tiles}</ul>
+<section class="phero"><div class="wrap"><h1>Your lot.<br>Our next home.</h1>
+<p class="lead">Thinking about selling an older home or land? Tell us about it.</p>
+<figure class="siteplan panel">{art.site_plan()}</figure></div></section>
+<section class="band"><div class="wrap contact-grid">
+  <div class="reveal"><ul class="flow"><li>Send details</li><li>We review</li><li>We talk</li><li>We offer</li></ul>
   <p class="note" style="margin-top:28px">Private, no pressure, no obligation.</p></div>
   <div class="formcard reveal d1"><form class="form" action="{FORM}" method="POST" enctype="multipart/form-data" data-form>{hidden('New property submission', 1)}
   {field('name', 'Name', req=True)}{field('phone', 'Phone number', 'tel', req=True)}
@@ -265,11 +243,11 @@ def land():
 def partnerships():
     roles_opt = '|'.join(t for t, _ in PARTNERS) + '|Other'
     body = f"""
-<section class="phero"><div class="wrap"><p class="kicker">Partnerships</p><h1>Great homes are<br>built <em>together.</em></h1>
-<p class="lead">We are building relationships with the people who make great homes possible.</p></div></section>
-<section class="band" style="padding-top:0"><div class="wrap">{roles(False)}</div></section>
+<section class="phero"><div class="wrap signrow"><div><h1>There is room<br>on the sign.</h1>
+<p class="lead">Landowners, developers, licensed general contractors, architects, engineers, lenders and future capital partners.</p></div>
+<figure class="sign">{art.project_sign()}</figure></div></section>
 <section class="band paper" id="talk"><div class="wrap contact-grid">
-  <div class="reveal"><h2 style="font-size:clamp(32px,4vw,56px)">Start a <em>conversation.</em></h2><p class="muted" style="margin-top:16px">Every enquiry is exploratory.</p>
+  <div class="reveal"><h2 style="font-size:clamp(32px,4vw,56px)">Start a conversation.</h2><p class="muted" style="margin-top:16px">Every enquiry is exploratory.</p>
   <p class="note" style="margin-top:28px">Great Day is not offering investments or securities. Capital partnerships would only be discussed privately once a proper legal structure is in place.</p></div>
   <div class="formcard reveal d1"><form class="form" action="{FORM}" method="POST" data-form>{hidden('New partnership enquiry', 1)}
   {field('name', 'Name', req=True)}{field('company', 'Company', opt=True)}
@@ -283,18 +261,16 @@ def partnerships():
 
 def contact():
     body = f'''
-<section class="phero"><div class="wrap split center"><div><p class="kicker">Contact</p><h1>Let’s build<br>something <em>great.</em></h1></div><figure class="study"><div class="frame">{art.study('family')}</div></figure></div></section>
+<section class="phero"><div class="wrap callus"><h1>Say hello.</h1><a class="huge" href="tel:{PHONE_TEL}">{PHONE}</a><a class="huge small" href="mailto:{EMAIL}">{EMAIL}</a></div></section>
 <section class="band" style="padding-top:0"><div class="wrap contact-grid">
-  <div class="reveal"><p class="lead">Property, partnership or a future home. We reply personally.</p>
-  <ul class="reach"><li><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><small>Phone</small><a href="tel:{PHONE_TEL}">{PHONE}</a></li><li><small>Based in</small><span>Burnaby, British Columbia</span></li></ul>
-  <div class="actions"><a class="btn sun" href="../land/index.html">Submit a property</a><a class="btn ghost" href="../partnerships/index.html">Partnerships</a></div></div>
+  <div class="reveal"><p class="lead">Property, partnership or a future home. We reply personally.</p><p class="muted">Based in Burnaby, British Columbia.</p></div>
   <div class="formcard reveal d1">{contact_form(1, 'Website contact')}</div>
 </div></section>'''
     return page('contact/index.html', 'Contact | Great Day Construction', f'Contact Great Day Construction, a Vancouver area residential development company. Email {EMAIL} or call {PHONE}.', body, 'contact/index.html')
 
 
 def thanks():
-    body = '''<section class="phero" style="min-height:80vh;display:grid;align-items:center"><div class="wrap"><p class="kicker">Thank you</p><h1>Got it. <em>Talk soon.</em></h1>
+    body = '''<section class="phero" style="min-height:80vh;display:grid;align-items:center"><div class="wrap"><h1>Got it. Talk soon.</h1>
 <p class="lead">Your message is in. We read every one personally and will be in touch.</p><div class="actions"><a class="btn" href="../index.html">Back to home</a></div></div></section>'''
     return page('thanks/index.html', 'Thank you | Great Day Construction', 'Your message is in.', body, noindex=True)
 
