@@ -332,3 +332,51 @@ em,.serif{font-family:inherit;font-style:normal;font-weight:inherit}
 .js .drawn .pick{transform:none}
 @media (prefers-reduced-motion:reduce){.js .pick{transform:none!important}}
 .notes-list li::before{width:12px;height:3px;border-radius:0;top:21px}
+/* ---- fourth pass: the opening and scroll motion ---- */
+.progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:70;pointer-events:none}
+.progress i{display:block;height:100%;width:100%;background:var(--sun);transform-origin:left;transform:scaleX(var(--sp,0))}
+.intro-screen{position:fixed;inset:0;z-index:90;background:var(--navy);display:grid;place-items:center;animation:introWarm 3.4s ease forwards}
+.intro-screen.out{animation:introWarm 3.4s ease forwards,introLift .9s cubic-bezier(.75,0,.2,1) forwards}
+.intro-stage{width:min(560px,82vw);display:grid;justify-items:center;gap:8px}
+.intro-stage svg{width:100%;height:auto;overflow:visible}
+.horizon{stroke-dasharray:1;stroke-dashoffset:1;animation:hz .7s cubic-bezier(.6,0,.2,1) .15s forwards}
+.isun{transform:translateY(100px);animation:rise 1.1s cubic-bezier(.2,.8,.2,1) .55s forwards}
+.ray{transform-origin:200px 196px;transform:scale(0);animation:burst .7s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:calc(1.05s + var(--i) * .06s)}
+.intro-stage .rays{animation:turn 40s linear infinite}
+.intro-logo{width:72%;height:auto;opacity:0;transform:translateY(16px);animation:logoIn .8s cubic-bezier(.2,.8,.2,1) 1.45s forwards;margin-top:-6%}
+.intro-skip{position:absolute;right:20px;bottom:24px;background:transparent;border:1px solid rgba(251,248,242,.4);color:var(--cream);font:600 14px/1 var(--body);padding:12px 18px;border-radius:999px;cursor:pointer}
+@keyframes hz{to{stroke-dashoffset:0}}
+@keyframes rise{to{transform:none}}
+@keyframes burst{to{transform:scale(1)}}
+@keyframes logoIn{to{opacity:1;transform:none}}
+@keyframes introWarm{0%,70%{background:var(--navy)}100%{background:#16295A}}
+@keyframes introLift{to{transform:translateY(-100%)}}
+body.intro-on{overflow:hidden}
+/* headline words rise in */
+.js .words .w{display:inline-block;transform:translateY(105%);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+.js .words{overflow:hidden;padding-bottom:.12em}
+.js .go .words .w{transform:none;opacity:1}
+.js .go .words .w:nth-child(1){transition-delay:.05s}.js .go .swoosh .w:nth-child(1){transition-delay:.18s}.js .go .swoosh .w:nth-child(2){transition-delay:.3s}
+.js .hero .hero-copy .lead,.js .hero .hero-copy .actions{opacity:0;transform:translateY(20px);transition:opacity .9s ease .55s,transform .9s cubic-bezier(.2,.8,.2,1) .55s}
+.js .hero.go .hero-copy .lead,.js .hero.go .hero-copy .actions{opacity:1;transform:none}
+.js .hero .swoosh::after{transition-delay:.9s}
+.js .hero.go .swoosh::after{transform:scaleX(1)}
+/* section headings rise word by word */
+.js .split-h .sw{display:inline-block;transform:translateY(60%);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s ease;transition-delay:calc(var(--k) * .06s)}
+.js .in .split-h .sw,.js .split-h.in .sw{transform:none;opacity:1}
+/* figures wipe in */
+.js [data-wipe]>svg{clip-path:inset(0 100% 0 0);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1)}
+.js [data-wipe].in>svg{clip-path:inset(0 0 0 0)}
+/* drawings that draw as you scroll */
+.js [data-scrubdraw] svg .ln{animation:none!important;stroke-dashoffset:calc(1 - var(--d,0))}
+.js [data-scrubdraw] .fillin{opacity:calc(var(--d,0) * 1.6 - .6);transition:none}
+/* lots light up as you scroll, then yours pops */
+.lotglow{opacity:0;transition:opacity .35s ease}
+.lotglow.on{opacity:1}
+/* sign rises out of the ground */
+.js [data-rise] svg{transform:translateY(calc((1 - var(--r,1)) * 120px));transition:transform .2s linear}
+.js .huge.slide{transform:translateX(calc((1 - var(--s,1)) * 40vw));transition:transform .15s linear;display:inline-block}
+.stagebar li.on b{color:var(--navy)}
+@media (prefers-reduced-motion:reduce){.intro-screen{display:none}.js .words .w,.js .split-h .sw{transform:none!important;opacity:1!important}.js .hero .hero-copy .lead,.js .hero .hero-copy .actions{opacity:1!important;transform:none!important}.js [data-wipe]>svg{clip-path:none!important}.js [data-scrubdraw] svg .ln{stroke-dashoffset:0!important}.js [data-rise] svg,.js .huge.slide{transform:none!important}}
+.js [data-lots] .pick{transform:scaleY(0)}
+.js [data-lots].picked .pick{transform:none}

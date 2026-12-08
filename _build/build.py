@@ -16,13 +16,13 @@ BASE = 'https://krstanyvr-rgb.github.io/greatday-site/'   # change to https://gr
 EMAIL = 'greatdayconstructionn@gmail.com'
 PHONE, PHONE_TEL = '604 832 9720', '+16048329720'
 FORM = f'https://formsubmit.co/{EMAIL}'
-V = '5'
+V = '7'
 NAV = [('index.html', 'Home'), ('about/index.html', 'About'), ('developments/index.html', 'Developments'),
        ('land/index.html', 'Land Acquisitions'), ('partnerships/index.html', 'Partnerships'), ('contact/index.html', 'Contact')]
 e = html.escape
 
 
-def page(path, title, desc, body, current='', noindex=False, schema=None):
+def page(path, title, desc, body, current='', noindex=False, schema=None, intro=False):
     depth = path.count('/')
     up = '../' * depth
     url = BASE + (path[:-10] if path.endswith('index.html') else path)
@@ -58,6 +58,7 @@ def page(path, title, desc, body, current='', noindex=False, schema=None):
 <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav class="nav" id="nav" aria-label="Main">{nav}<a class="btn sun" href="{up}land/index.html">Submit a property</a></nav>
 </div></header>
+{intro_html(up) if intro else ''}<div class="progress" aria-hidden="true"><i></i></div>
 <main id="main">'''
     foot = f'''</main>
 <footer class="foot"><div class="wrap">
@@ -76,6 +77,12 @@ def page(path, title, desc, body, current='', noindex=False, schema=None):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(head + body + foot)
     return path
+
+
+def intro_html(up):
+    return (f'<div class="intro-screen" id="intro" aria-hidden="true"><div class="intro-stage">{art.intro_mark()}'
+            f'<img class="intro-logo" src="{up}img/logo.webp" alt="" width="720" height="355"></div>'
+            '<button type="button" class="intro-skip" id="introSkip">Skip</button></div>')
 
 
 def hidden(subject, depth):
@@ -136,7 +143,7 @@ def home():
 <section class="hero rainy" id="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <h1>Building <span class="swoosh">better days.</span></h1>
+      <h1 class="words"><span class="w">Building</span> <span class="swoosh"><span class="w">better</span> <span class="w">days.</span></span></h1>
       <p class="lead">Thoughtful homes. Beautiful spaces. A brighter future for the places we call home.</p>
       <div class="actions"><a class="btn" href="#approach">How we build <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="land/index.html">Bring us a property</a></div>
     </div>
@@ -149,28 +156,28 @@ def home():
 
 <section class="band" id="architecture"><div class="wrap">
   <div class="intro reveal"><h2>Made for how<br>Vancouver lives.</h2><p class="muted">A concept elevation, for inspiration only. Not a Great Day project.</p></div>
-  <figure class="concept reveal">{art.concept_elevation()}<figcaption><ul class="notes-list"><li>Roofs that shed West Coast rain</li><li>Big windows for grey winter days</li><li>A covered entry to come home to</li><li>Warm wood, honest materials</li></ul></figcaption></figure>
+  <figure class="concept reveal" data-scrubdraw>{art.concept_elevation()}<figcaption><ul class="notes-list"><li>Roofs that shed West Coast rain</li><li>Big windows for grey winter days</li><li>A covered entry to come home to</li><li>Warm wood, honest materials</li></ul></figcaption></figure>
 </div></section>
 
 <section class="band ink" id="land"><div class="wrap">
   <div class="intro reveal"><h2>Got an old house<br>on a good lot?</h2><p class="lead muted">That is exactly what we are looking for.</p></div>
-  <figure class="siteplan reveal">{art.block_map()}</figure>
+  <figure class="siteplan reveal" data-lots>{art.block_map()}</figure>
   <div class="actions reveal"><a class="btn sun" href="land/index.html">Tell us about your property <span class="arr" aria-hidden="true">→</span></a></div>
 </div></section>
 
 <section class="band" id="partnerships"><div class="wrap signrow">
   <div class="reveal"><h2>There is room<br>on the sign.</h2><p class="lead">Architects, licensed builders, engineers and lenders. We are building our team now.</p>
   <div class="actions"><a class="btn" href="partnerships/index.html">Partner with us <span class="arr" aria-hidden="true">→</span></a></div></div>
-  <figure class="sign reveal d1">{art.project_sign()}</figure>
+  <figure class="sign reveal d1" data-rise>{art.project_sign()}</figure>
 </div></section>
 
 <section class="band paper" id="contact"><div class="wrap callus reveal">
   <p class="muted">Talk to Great Day</p>
-  <a class="huge" href="tel:{PHONE_TEL}">{PHONE}</a>
+  <a class="huge slide" href="tel:{PHONE_TEL}">{PHONE}</a>
   <a class="huge small" href="mailto:{EMAIL}">{EMAIL}</a>
   <div class="actions"><a class="btn" href="contact/index.html">Send a message <span class="arr" aria-hidden="true">→</span></a></div>
 </div></section>"""
-    return page('index.html', 'Great Day Construction | Residential Development in Vancouver', 'Great Day is a Vancouver area residential development company. We buy older homes on good lots and build beautiful new homes with architects and licensed general contractors. Building better days.', body, 'index.html', schema=ORG)
+    return page('index.html', 'Great Day Construction | Residential Development in Vancouver', 'Great Day is a Vancouver area residential development company. We buy older homes on good lots and build beautiful new homes with architects and licensed general contractors. Building better days.', body, 'index.html', schema=ORG, intro=True)
 
 
 def contact_form(depth, subject):

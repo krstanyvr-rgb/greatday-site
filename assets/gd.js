@@ -17,7 +17,9 @@
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && body.classList.contains('open')) menu.click(); });
 
   // Gentle reveals as sections arrive. Drawings ink themselves in when seen.
-  var seen = doc.querySelectorAll('.reveal, .hero, svg.drawn');
+  var seen;
+  function observeAll() {
+  seen = doc.querySelectorAll('.reveal, svg.drawn');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -34,8 +36,74 @@
   } else {
     seen.forEach(function (el) { el.classList.add('in', 'drawn'); });
   }
-  var hero = doc.getElementById('hero');
-  if (hero) requestAnimationFrame(function () { hero.classList.add('drawn'); });
+  }
+  // The opening: the logo's sun rises, rays burst, then the curtain lifts onto the home page. Once per visit.
+  var hero = doc.getElementById('hero'), intro = doc.getElementById('intro');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function startHero() { if (hero) { hero.classList.add('drawn'); hero.classList.add('go'); } }
+  var seenIntro = false;
+  try { seenIntro = sessionStorage.getItem('gd-intro') === '1'; } catch (e) { seenIntro = false; }
+  if (intro && !reduce && !seenIntro) {
+    body.classList.add('intro-on');
+    var done = false;
+    var finish = function () {
+      if (done) return; done = true;
+      intro.classList.add('out');
+      try { sessionStorage.setItem('gd-intro', '1'); } catch (e) { /* private browsing: show it again next time */ }
+      setTimeout(startHero, 250);
+      setTimeout(function () { intro.remove(); body.classList.remove('intro-on'); }, 950);
+    };
+    setTimeout(finish, 2900);
+    var skip = doc.getElementById('introSkip'); if (skip) skip.addEventListener('click', finish);
+    intro.addEventListener('click', finish);
+  } else {
+    if (intro) intro.remove();
+    requestAnimationFrame(startHero);
+  }
+
+  // Section headings rise word by word.
+  doc.querySelectorAll('main h2').forEach(function (h) {
+    if (h.closest('.hero')) return;
+    var k = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = doc.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(doc.createTextNode(part)); return; }
+            var sp = doc.createElement('span'); sp.className = 'sw'; sp.style.setProperty('--k', k++); sp.textContent = part; frag.appendChild(sp);
+          });
+          node.replaceChild(frag, c);
+        } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+      });
+    })(h);
+    h.classList.add('split-h');
+    if (!h.closest('.reveal')) h.classList.add('reveal');
+  });
+  // Figures wipe in from the left.
+  doc.querySelectorAll('.concept, .siteplan, .cut, .buildart').forEach(function (f) { f.setAttribute('data-wipe', ''); f.classList.add('reveal'); });
+  observeAll();
+
+  // Scroll driven motion: hero parallax, drawings that draw as you scroll, lots lighting up, the sign rising, the phone number sliding in.
+  var par = doc.querySelectorAll('[data-par]'), scrubs = doc.querySelectorAll('[data-scrubdraw]'), lots = doc.querySelector('[data-lots]'),
+      rises = doc.querySelectorAll('[data-rise]'), slides = doc.querySelectorAll('.huge.slide'), bar = doc.querySelector('.progress');
+  var prog = function (el, start, span) { var r = el.getBoundingClientRect(), vh = innerHeight; return Math.min(1, Math.max(0, (vh * start - r.top) / (r.height * span + vh * 0.35))); };
+  var ticking = false;
+  function motion() {
+    ticking = false;
+    var y = window.scrollY, max = doc.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.setProperty('--sp', max > 0 ? (y / max).toFixed(4) : 0);
+    if (reduce) return;
+    if (y < innerHeight * 1.2) par.forEach(function (g) { g.setAttribute('transform', 'translate(0 ' + (y * Number(g.getAttribute('data-par'))).toFixed(1) + ')'); });
+    scrubs.forEach(function (f) { f.style.setProperty('--d', prog(f, 0.95, 0.55).toFixed(3)); });
+    if (lots) { var p = prog(lots, 0.9, 0.5), n = Math.round(p * 11); lots.querySelectorAll('.lotglow').forEach(function (r) { r.classList.toggle('on', Number(r.getAttribute('data-i')) < n && r.getAttribute('data-i') !== '5'); }); lots.classList.toggle('picked', p > 0.85); }
+    rises.forEach(function (f) { f.style.setProperty('--r', prog(f, 1, 0.35).toFixed(3)); });
+    slides.forEach(function (f) { f.style.setProperty('--s', prog(f, 1.05, 0.4).toFixed(3)); });
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(motion); } }, { passive: true });
+  window.addEventListener('resize', motion);
+  motion();
 
   // Build strips: one lot moves through four stages as it passes through the screen. The page never stops scrolling.
   var strips = doc.querySelectorAll('[data-scrub]');

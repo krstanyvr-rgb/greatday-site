@@ -307,8 +307,8 @@ def hero3():
     clouds = cloud(80, 40, 2.2, 'l') + cloud(380, 10, 2.6, 'r') + cloud(640, 60, 2.0, 'r')
     house = hero().split('<g class="draw">', 1)[1].rsplit('</g></svg>', 1)[0]
     return (f'<svg viewBox="0 0 900 560" role="img" aria-label="Rain over the North Shore mountains clears and the sun rises behind a new home" preserveAspectRatio="xMidYMax meet">'
-            f'<g class="mtns">{mountains}{snow}</g><g class="sunrise">{_sun(560, 236, 118, ray_in=1.2, ray_out=1.5, width=6)}</g>'
-            f'{rain}{clouds}<g class="draw">{house}</g></svg>')
+            f'<g data-par=".16"><g class="mtns">{mountains}{snow}</g></g><g data-par=".34"><g class="sunrise">{_sun(560, 236, 118, ray_in=1.2, ray_out=1.5, width=6)}</g></g>'
+            f'{rain}<g data-par=".5">{clouds}</g><g data-par="-.05"><g class="draw">{house}</g></g></svg>')
 
 
 def _vancouver_special():
@@ -376,6 +376,7 @@ def block_map():
     out.append(_pc('M20 40H780M20 260H780', CREAM, 1, True, ' opacity=".45"'))
     for i in range(9):
         x = x0 + i * lot_w
+        out.append(f'<rect class="lotglow" data-i="{i}" x="{x + 2}" y="62" width="{lot_w - 4}" height="176" fill="#22386d"/>')
         out.append(_pc(f'M{x} 60h{lot_w}v180h{-lot_w}Z', CREAM, 1.4))
         if i == 5:
             out.append(f'<rect class="pick" x="{x + 4}" y="64" width="{lot_w - 8}" height="172" fill="{SUN}"/>')
@@ -445,3 +446,72 @@ def cutaway():
         _p(f'M60 {g}H660', 2.4),
     ]
     return f'<svg viewBox="40 20 640 400" role="img" aria-label="A cutaway of a two storey home with sunlight coming through the windows" class="drawn"><g class="draw">{"".join(body)}</g></svg>'
+
+
+# ---------------------------------------------------------------- 2026-12-07 fourth pass: the home builds itself
+
+def hero4():
+    """Opener: mountains slide up, the ground line runs out, walls rise, the roof drops in, windows glow, the sun comes up."""
+    g = 540
+    mountains = (f'<path d="M0 360L90 300L150 330L250 230L300 262L340 214L372 250L404 206L452 268L560 220L660 290L760 240L900 320V{g}H0Z" fill="{MTN}"/>'
+                 + f'<path d="M0 360L90 300L150 330L250 230L300 262L340 214L372 250L404 206L452 268L560 220L660 290L760 240L900 320" fill="none" stroke="{NAVY}" stroke-width="1.6" stroke-linejoin="round"/>'
+                 + f'<path d="M326 228L340 214L356 232L348 230L340 238ZM390 222L404 206L420 228L410 226L404 234Z" fill="#fff"/>')
+    s = lambda d, w=2: f'<path d="{d}" fill="none" stroke="{NAVY}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+    rect = lambda x, y, w, h, sw=2: s(f'M{x} {y}h{w}v{h}h{-w}Z', sw)
+    clad = lambda x0, x1, y0, y1, step, skip=(): s(''.join(f'M{x} {y0}V{y1}' for x in range(x0, x1 + 1, step) if not any(a <= x <= b for a, b in skip)), 1)
+
+    def win(x, y, w, h, cols=1, rows=1, i=0):
+        d = ''.join(f'M{x + w * c / cols:.1f} {y}V{y + h}' for c in range(1, cols)) + ''.join(f'M{x} {y + h * r / rows:.1f}H{x + w}' for r in range(1, rows))
+        return (f'<rect class="glow" style="--i:{i}" x="{x}" y="{y}" width="{w}" height="{h}" fill="{SUN}"/>'
+                f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{GLOW}" class="pane"/>' + rect(x, y, w, h) + (s(d, 1.2) if d else ''))
+
+    left = (f'<g class="part p-left"><rect x="120" y="380" width="260" height="160" fill="{CREAM}"/>'
+            + s(f'M120 380V{g}') + f'<g opacity=".55">{clad(134, 368, 384, g, 16, ((142, 308), (314, 366)))}</g>'
+            + win(150, 412, 150, 64, 3, 1, 0) + rect(322, 440, 42, 100) + s('M354 492v6') + '</g>')
+    slab = f'<g class="part p-slab">{s("M104 372H396M104 380H396")}</g>'
+    main = (f'<g class="part p-main"><rect x="380" y="312" width="340" height="228" fill="{CREAM}"/>'
+            + s(f'M380 312V{g}M720 312V{g}') + f'<g opacity=".55">{clad(394, 712, 316, g, 14, ((462, 638),))}</g>'
+            + win(470, 332, 160, 208, 3, 2, 1) + win(660, 360, 40, 92, 1, 2, 2) + '</g>')
+    roof = (f'<g class="part p-roof"><path d="M370 312L550 160L730 312Z" fill="{CREAM}"/>' + s('M358 318L550 148L742 318') + s('M370 312H730')
+            + f'<path class="glow" style="--i:3" d="M505 296L550 222L595 296Z" fill="{SUN}"/><path class="pane" d="M505 296L550 222L595 296Z" fill="{GLOW}"/>' + s('M505 296L550 222L595 296Z') + '</g>')
+    tree = (f'<g class="part p-tree">' + s(f'M806 {g}V440') + s('M760 440a46 46 0 1 1 92 0a46 46 0 1 1 -92 0') + s('M806 460l-16 -16M806 446l14 -14', 1.2) + '</g>')
+    ground = f'<g class="part p-ground">{s(f"M60 {g}H860", 2.4)}</g>'
+    sun = f'<g class="h-sun">{_sun(560, 236, 118, ray_in=1.2, ray_out=1.5, width=6)}</g>'
+    return (f'<svg viewBox="0 0 900 560" role="img" aria-label="A new home builds itself in front of the North Shore mountains as the sun comes up" preserveAspectRatio="xMidYMax meet">'
+            f'<g class="h-mtn" data-par=".12">{mountains}</g><g data-par="-.18">{sun}</g><g class="sky" data-par=".05">{clouds()}{birds()}</g>'
+            f'<g class="h-home" data-par="0">{ground}{left}{main}{slab}{roof}{tree}</g></svg>')
+
+
+def intro_sun():
+    """The logo's sun for the opening: a half disc on a horizon with tapered rays, like the Great Day mark."""
+    rays = []
+    for i, a in enumerate([-80, -55, -30, 0, 30, 55, 80]):
+        rad = math.radians(a - 90)
+        cx, cy = 200, 200
+        ux, uy = math.cos(rad), math.sin(rad)
+        px, py = -uy, ux
+        r0, r1, w = 92, 176 if a == 0 else 150, 13
+        p1 = (cx + ux * r0 + px * w, cy + uy * r0 + py * w)
+        p2 = (cx + ux * r0 - px * w, cy + uy * r0 - py * w)
+        p3 = (cx + ux * r1, cy + uy * r1)
+        rays.append(f'<path class="ray" style="--i:{i}" d="M{p1[0]:.1f} {p1[1]:.1f}L{p3[0]:.1f} {p3[1]:.1f}L{p2[0]:.1f} {p2[1]:.1f}Z" fill="{SUN}"/>')
+    return (f'<svg viewBox="0 0 400 230" aria-hidden="true"><defs><clipPath id="hz"><rect x="0" y="0" width="400" height="200"/></clipPath></defs>'
+            f'<g clip-path="url(#hz)"><circle class="disc" cx="200" cy="200" r="78" fill="{SUN}"/></g>{"".join(rays)}'
+            f'<path class="hzline" d="M40 204H360" stroke="{CREAM}" stroke-width="3" stroke-linecap="round"/></svg>')
+
+
+def intro_mark():
+    """The opening: the half sun from the Great Day logo rises over the horizon and its rays burst out."""
+    import math as _m
+    rays = []
+    for i in range(7):
+        a = _m.radians(-160 + i * 140 / 6)
+        cx, cy = 200, 196
+        r1, r2, half = 92, 168 if i % 2 == 0 else 140, 0.07
+        p1 = (cx + r1 * _m.cos(a - half), cy + r1 * _m.sin(a - half))
+        p2 = (cx + r2 * _m.cos(a), cy + r2 * _m.sin(a))
+        p3 = (cx + r1 * _m.cos(a + half), cy + r1 * _m.sin(a + half))
+        rays.append(f'<path class="ray" style="--i:{i}" d="M{p1[0]:.1f} {p1[1]:.1f}L{p2[0]:.1f} {p2[1]:.1f}L{p3[0]:.1f} {p3[1]:.1f}Z" fill="{SUN}"/>')
+    return (f'<svg viewBox="0 0 400 230" aria-hidden="true"><defs><clipPath id="hz"><rect x="0" y="0" width="400" height="196"/></clipPath></defs>'
+            f'<g clip-path="url(#hz)"><g class="rays">{"".join(rays)}</g><circle class="isun" cx="200" cy="196" r="78" fill="{SUN}"/></g>'
+            f'<path class="horizon" d="M20 196H380" stroke="{CREAM}" stroke-width="3" stroke-linecap="round" pathLength="1"/></svg>')
