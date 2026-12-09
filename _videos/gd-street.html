@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>The Street</title>
+<style>html,body{margin:0;background:#14254A;overflow:hidden}canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script src="gd-kit.js"></script>
+<script>
+// THE STREET. The camera walks down one street. Four tired houses. Each time it stops, a sun bar sweeps across the frame
+// and the old house is a new home. Then the camera pulls back at dusk: four new homes, lights on. The website's move,
+// made into a rhythm. "We buy old houses. We build new homes. One street at a time." No narration.
+(function () {
+  var W = GD.W, H = GD.H, C = GD.C, cl = GD.cl, seg = GD.seg, io = GD.io, eo = GD.eo, lerp = GD.lerp, mix = GD.mix, c = document.getElementById('c').getContext('2d');
+  var TOTAL = 19.5, G = 1440, S = 1.6, LOT = 1080, N = 4, BEAT = 2.5, T0 = 1.6, ZOOM = T0 + N * BEAT - 0.2, END = 16.2;
+  var NEWP = [0, 1, 2, 3], OLDP = [0, 1, 2, 3];
+  function sweepAt(i) { return T0 + i * BEAT + 0.9; }
+  function panAt(i) { return T0 + i * BEAT - 0.7; }
+  function camX(t) { var x = 0; for (var i = 1; i < N; i++) x += LOT * io(seg(t, panAt(i), 0.8)); var z = io(seg(t, ZOOM, 1.6)); return lerp(x, (N - 1) * LOT / 2, z); }
+  function dusk(t) { return io(seg(t, ZOOM + 0.4, 2.0)); }
+  function backdrop(t) { var d = dusk(t); GD.sky(c, mix(C.sky1, '#F2B880', d), mix(C.sky2, '#FFE2B0', d), 0, G); GD.sunDisc(c, 830, lerp(820, 1180, d), 78, 1); GD.mountains(c, G - 40, 1.2, mix(C.mtn, '#B6A5C4', d), mix(C.mtn2, '#9C8FB3', d)); GD.ground(c, G); }
+  function lot(t, i, z) { var x0 = i * LOT, p = io(seg(t, sweepAt(i), 0.7)), lit = 0.25 + 0.75 * dusk(t), r = GD.rng(i * 11 + 3);
+    var tx = x0 + (i % 2 ? 900 : 170), th = 220 + r() * 120;
+    if (p < 1) { c.save(); c.beginPath(); c.rect(x0 + LOT * p, -4000, LOT * (1 - p) + 2, 8000); c.clip(); GD.tree(c, tx, G, th, 70); GD.oldHouse(c, x0 + 540, G, S, 0.85 + 0.15 * r(), OLDP[i]); c.restore(); }
+    if (p > 0) { c.save(); c.beginPath(); c.rect(x0 - 2, -4000, LOT * p + 2, 8000); c.clip(); GD.tree(c, tx, G, th, 70); GD.tree(c, x0 + (i % 2 ? 140 : 960), G, 200, 56); GD.newHome(c, x0 + 560, G, S, 1, NEWP[i], lit); c.restore(); }
+    if (p > 0 && p < 1) { c.fillStyle = C.sun; c.fillRect(x0 + LOT * p - 8 / z, -4000, 16 / z, 8000); } }
+  function scene(t) { var z = lerp(1, 0.42, io(seg(t, ZOOM, 1.6))), gy = lerp(G, 1330, io(seg(t, ZOOM, 1.6))), cx = camX(t);
+    backdrop(t); c.save(); c.translate(540, gy); c.scale(z, z); c.translate(-cx - 540, -G); c.fillStyle = C.lawn; c.fillRect(-6000, G, 12000 + N * LOT, 3000); c.fillStyle = C.lawn2; c.fillRect(-6000, G, 12000 + N * LOT, 8);
+    c.fillStyle = '#C9CCD2'; c.fillRect(-6000, G + 60, 12000 + N * LOT, 90); c.fillStyle = '#E8E3D6'; for (var k = -10; k < 30; k++) c.fillRect(k * 300, G + 100, 150, 10);
+    for (var i = 0; i < N; i++) if (Math.abs(i * LOT + 540 - cx - 540) < 540 / z + LOT) lot(t, i, z); c.restore();
+    if (gy < G) { c.fillStyle = C.lawn; c.fillRect(0, gy + 150 * z + 40, W, 0); }
+    // the words
+    var a1 = 1 - seg(t, sweepAt(0) + 0.1, 0.3); GD.headline(c, 'We buy', 476, 520, a1 > 0 ? (t < 0 ? 0 : 1) * a1 : 0, 150, C.navy, a1 > 0.99); GD.headline(c, 'old houses.', 476, 680, a1 > 0 ? (t < 0 ? 0 : 1) * a1 : 0, 130, C.navy, a1 > 0.99);
+    var a2 = t < ZOOM ? 1 : 1 - seg(t, ZOOM, 0.3); GD.headline(c, 'We build', 476, 520, seg(t, sweepAt(0) + 0.35, 0.6) * a2, 150, C.navy, a2 > 0.99); GD.headline(c, 'new homes.', 476, 680, seg(t, sweepAt(0) + 0.6, 0.7) * a2, 130, C.navy, a2 > 0.99); if (a2 > 0) GD.underline(c, 'new homes.', 476, 680, 130, seg(t, sweepAt(0) + 1.2, 0.5) * a2);
+    var Z1 = ZOOM + 1.4; GD.headline(c, 'One street', 476, 520, seg(t, Z1, 0.7), 140, C.navy); GD.headline(c, 'at a time.', 476, 670, seg(t, Z1 + 0.35, 0.7), 140, C.navy); }
+  function draw(t) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; if (t < END) scene(t); else GD.endcard(c, t - END, 'Building better days.'); GD.fade(c, t, TOTAL); }
+  window.__cover = function () { c.setTransform(1, 0, 0, 1, 0, 0); backdrop(0); c.save(); c.beginPath(); c.rect(0, 0, 540, H); c.clip(); GD.oldHouse(c, 540, G, S, 0.95, 0); c.restore(); c.save(); c.beginPath(); c.rect(540, 0, 540, H); c.clip(); GD.newHome(c, 560, G, S, 1, 0, 0.5); c.restore(); c.fillStyle = C.sun; c.fillRect(532, 760, 16, 800);
+    c.textAlign = 'center'; c.font = '150px ' + GD.HEAD; c.letterSpacing = '-5px'; c.fillStyle = C.navy; c.fillText('Old house.', 476, 470); c.fillText('New home.', 476, 630); c.fillStyle = C.sun; c.fillRect(150, 650, 660, 22); };
+  var ev = [];
+  for (var i = 0; i < N; i++) { if (i) ev.push({ t: panAt(i), k: 'pan' }); ev.push({ t: sweepAt(i), k: 'sweep' }); }
+  ev.push({ t: sweepAt(0) + 0.35, k: 'word' }, { t: sweepAt(0) + 0.6, k: 'word' }, { t: ZOOM, k: 'zoom' }, { t: ZOOM + 1.4, k: 'word' }, { t: ZOOM + 1.75, k: 'word' }, { t: END, k: 'end' }, { t: END + 0.2, k: 'mark' });
+  GD.go(TOTAL, ev, draw, window.__cover);
+})();
+</script></body></html>
