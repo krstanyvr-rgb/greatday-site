@@ -412,7 +412,7 @@ def site_plan():
 
 def project_sign():
     """The sign that stands on every Vancouver development site. Most of ours is still blank."""
-    rows = [('Developer', 'Great Day Construction', True), ('Architect', '', False), ('General contractor', '', False),
+    rows = [('Developer', 'Great Day Developments', True), ('Architect', '', False), ('General contractor', '', False),
             ('Structural engineer', '', False), ('Financing', '', False)]
     out = [f'<rect x="60" y="20" width="480" height="330" fill="#fff"/>', _p('M60 20H540V350H60Z', 2.4), _p('M150 350V430M450 350V430M100 430H500', 2.4)]
     out.append(f'<rect x="60" y="20" width="480" height="70" fill="{NAVY}"/>')
@@ -550,3 +550,118 @@ def intro_scene():
 <rect y="700" width="1000" height="300" fill="url(#sea)"/>
 <g class="ishimmer">{shimmer}</g>
 </svg>'''
+
+
+# ---------------------------------------------------------------- 2026-12-09: Great Day Developments, clear and simple
+SKY1, SKY2, MTN, MTN2, LAWN, WOODC = '#DCE9F7', '#FFF4DC', '#B8C9E4', '#A3B7D9', '#CFDDBF', '#C98A4B'
+
+
+def _ground_scene(w=900, g=520):
+    return (f'<rect width="{w}" height="{g}" fill="url(#gdsky)"/>'
+            f'<path d="M0 {g - 150}L90 {g - 230}L160 {g - 190}L250 {g - 290}L330 {g - 220}L400 {g - 260}L470 {g - 200}L560 {g - 300}L640 {g - 230}L720 {g - 270}L800 {g - 210}L{w} {g - 250}V{g}H0Z" fill="{MTN}"/>'
+            f'<path d="M250 {g - 290}L280 {g - 262}L262 {g - 258}L250 {g - 270}L238 {g - 258}L222 {g - 262}ZM560 {g - 300}L590 {g - 272}L572 {g - 268}L560 {g - 280}L548 {g - 268}L532 {g - 272}Z" fill="#fff" opacity=".85"/>'
+            f'<path d="M0 {g - 90}L120 {g - 140}L260 {g - 110}L420 {g - 150}L580 {g - 112}L760 {g - 148}L{w} {g - 105}V{g}H0Z" fill="{MTN2}"/>'
+            f'<rect y="{g}" width="{w}" height="80" fill="{LAWN}"/><rect y="{g}" width="{w}" height="6" fill="#B7C9A4"/>')
+
+
+def _flat_tree(x, g, h=120, r=46, col='#7FA77A'):
+    return (f'<rect x="{x - 5}" y="{g - h + r}" width="10" height="{h - r}" fill="#7A5A3C"/>'
+            f'<ellipse cx="{x}" cy="{g - h + r}" rx="{r * .8:.0f}" ry="{r}" fill="{col}"/><ellipse cx="{x - r * .3:.0f}" cy="{g - h + r * 1.2:.0f}" rx="{r * .45:.0f}" ry="{r * .55:.0f}" fill="#6E9869"/>')
+
+
+def _old_flat(g=520):
+    brick = ''.join(f'<rect x="300" y="{y}" width="400" height="2" fill="#9C6E52" opacity=".5"/>' for y in range(445, g, 14))
+    return ''.join([
+        f'<rect x="300" y="330" width="400" height="{g - 330}" fill="#D8CAAE"/>',
+        f'<rect x="300" y="430" width="400" height="{g - 430}" fill="#B98563"/>', brick,
+        f'<path d="M282 334L500 292L718 334Z" fill="#7E6249"/><rect x="282" y="330" width="436" height="8" fill="#6B523C"/>',
+        f'<path d="M708 338Q716 352 702 360" stroke="#6B523C" stroke-width="5" fill="none"/>',
+        f'<rect x="290" y="408" width="420" height="10" fill="#8F8577"/>' + ''.join(f'<rect x="{x}" y="388" width="4" height="22" fill="#8F8577"/>' for x in range(296, 710, 18)),
+        f'<rect x="322" y="350" width="110" height="34" fill="#9FB1BF"/><rect x="568" y="350" width="110" height="34" fill="#9FB1BF"/>',
+        f'<rect x="376" y="350" width="3" height="34" fill="#E9E1CF"/><rect x="622" y="350" width="3" height="34" fill="#E9E1CF"/>',
+        f'<rect x="336" y="452" width="66" height="44" fill="#9FB1BF"/><rect x="600" y="452" width="66" height="44" fill="#9FB1BF"/>',
+        f'<rect x="470" y="442" width="60" height="{g - 442}" fill="#6B523C"/>',
+        f'<rect x="300" y="330" width="400" height="{g - 330}" fill="#000" opacity=".06"/>',
+        f'<path d="M318 {g}l6 -14 4 14M680 {g}l5 -12 5 12M560 {g}l4 -10 4 10" stroke="#8BA071" stroke-width="3" fill="none"/>',
+    ])
+
+
+def _new_flat(g=520):
+    clad = ''.join(f'<rect x="{x}" y="320" width="2" height="{g - 320}" fill="#A86E37" opacity=".55"/>' for x in range(532, 640, 12))
+    return ''.join([
+        f'<rect x="640" y="400" width="130" height="{g - 400}" fill="#F3EDE1"/><rect x="632" y="392" width="146" height="10" fill="#14254A"/>',
+        f'<rect x="300" y="300" width="340" height="{g - 300}" fill="#1E3366"/>',
+        f'<rect x="520" y="300" width="120" height="{g - 300}" fill="{WOODC}"/>', clad,
+        f'<path d="M278 312L470 164L662 312Z" fill="#14254A"/><path d="M300 300L470 178L640 300Z" fill="#1E3366"/>',
+        f'<path d="M430 266L470 226L510 266Z" fill="#FFE6A6"/>',
+        f'<rect x="326" y="330" width="170" height="120" fill="#FFE6A6"/><rect x="326" y="330" width="170" height="120" fill="none" stroke="#14254A" stroke-width="6"/>',
+        f'<rect x="408" y="330" width="6" height="120" fill="#14254A"/><rect x="326" y="388" width="170" height="5" fill="#14254A"/>',
+        f'<rect x="540" y="420" width="62" height="{g - 420}" fill="#14254A"/><rect x="590" y="466" width="5" height="12" fill="#F5B82E"/>',
+        f'<rect x="530" y="408" width="84" height="10" fill="#14254A"/>',
+        f'<rect x="660" y="430" width="90" height="56" fill="#FFE6A6"/><rect x="660" y="430" width="90" height="56" fill="none" stroke="#14254A" stroke-width="5"/>',
+        f'<rect x="326" y="470" width="170" height="40" fill="#FFE6A6"/><rect x="326" y="470" width="170" height="40" fill="none" stroke="#14254A" stroke-width="5"/>',
+        f'<rect x="290" y="{g - 8}" width="490" height="8" fill="#9AA6B8"/>',
+        f'<rect x="250" y="{g - 26}" width="40" height="26" rx="6" fill="#6E9869"/><rect x="784" y="{g - 30}" width="46" height="30" rx="8" fill="#6E9869"/>',
+    ])
+
+
+def hero_morph():
+    """What Great Day does, in one picture: a tired old house is swept away and a new home takes its place. Loops on its own."""
+    g = 520
+    sweep = '<animate attributeName="width" values="0;0;900;900;0;0" keyTimes="0;.28;.46;.9;.94;1" dur="9s" begin="indefinite" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.6 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>'
+    linex = '<animate attributeName="x" values="-8;-8;902;902;-8;-8" keyTimes="0;.28;.46;.9;.94;1" dur="9s" begin="indefinite" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.6 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>'
+    tag = lambda txt, x, vals, fill, ink: (f'<g opacity="{vals[0]}"><animate attributeName="opacity" values="{vals}" keyTimes="0;.26;.3;.44;.48;.9;.94;1" dur="9s" begin="indefinite" repeatCount="indefinite"/>'
+                                           f'<rect x="{x}" y="40" width="150" height="54" rx="27" fill="{fill}"/><text x="{x + 75}" y="76" text-anchor="middle" font-family="Archivo,Inter,Arial,sans-serif" font-weight="800" font-size="24" fill="{ink}">{txt}</text></g>')
+    return (f'<svg viewBox="0 0 900 600" role="img" aria-label="An old house is replaced by a beautiful new home" class="morph">'
+            f'<defs><linearGradient id="gdsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{SKY1}"/><stop offset="1" stop-color="{SKY2}"/></linearGradient>'
+            f'<clipPath id="gdreveal"><rect x="0" y="0" width="0" height="600">{sweep}</rect></clipPath></defs>'
+            + _ground_scene() + f'<circle cx="720" cy="150" r="58" fill="{SUN}"/>'
+            + _flat_tree(150, g, 150, 52) + _old_flat(g)
+            + f'<g clip-path="url(#gdreveal)">' + _ground_scene() + f'<circle cx="720" cy="150" r="58" fill="{SUN}"/>' + _flat_tree(150, g, 150, 52) + _flat_tree(830, g, 120, 40) + _new_flat(g) + '</g>'
+            + f'<rect x="-6" y="0" width="6" height="600" fill="{SUN}">{linex}</rect>'
+            + tag('Before', 40, '1;1;0;0;0;0;1;1', '#14254A', '#FBF8F2') + tag('After', 40, '0;0;0;0;1;1;0;0', SUN, '#14254A')
+            + '</svg>')
+
+
+def community():
+    """From one home to whole communities. Four stages the page fades through as it scrolls."""
+    g = 330
+    def home(x, s=1.0, body='#1E3366', wood=True):
+        w, h = 90 * s, 70 * s
+        out = f'<rect x="{x}" y="{g - h}" width="{w}" height="{h}" fill="{body}"/><path d="M{x - 6 * s} {g - h + 2}L{x + w / 2} {g - h - 46 * s}L{x + w + 6 * s} {g - h + 2}Z" fill="#14254A"/>'
+        if wood: out += f'<rect x="{x + w * .62}" y="{g - h}" width="{w * .38}" height="{h}" fill="{WOODC}"/>'
+        out += f'<rect x="{x + 10 * s}" y="{g - h + 14 * s}" width="{30 * s}" height="{24 * s}" fill="#FFE6A6"/><rect x="{x + w * .66}" y="{g - 30 * s}" width="{18 * s}" height="{30 * s}" fill="#14254A"/>'
+        return out
+    def row(x0, n, s=1.0):
+        return ''.join(home(x0 + i * 92 * s, s, '#1E3366' if i % 2 == 0 else '#2A4A86', i % 2 == 0) for i in range(n))
+    ground = f'<rect width="1000" height="{g}" fill="url(#cmsky)"/><circle cx="840" cy="80" r="40" fill="{SUN}"/><rect y="{g}" width="1000" height="70" fill="{LAWN}"/>'
+    s1 = _flat_tree(380, g, 110, 40) + home(450, 1.6)
+    s2 = _flat_tree(300, g, 110, 40) + home(380, 1.5) + home(520, 1.5, '#2A4A86', False) + _flat_tree(700, g, 100, 36)
+    s3 = _flat_tree(150, g, 110, 40) + row(220, 6, 1.2) + _flat_tree(900, g, 100, 36)
+    s4 = (row(40, 4, .8) + row(560, 5, .8) + _flat_tree(380, g, 120, 42) + _flat_tree(470, g, 100, 36)
+          + f'<rect x="330" y="{g - 150}" width="200" height="150" fill="#F3EDE1"/>' + ''.join(f'<rect x="{350 + c * 44}" y="{g - 130 + r * 36}" width="28" height="22" fill="#FFE6A6"/>' for c in range(4) for r in range(3))
+          + f'<rect x="320" y="{g - 158}" width="220" height="10" fill="#14254A"/><path d="M0 {g + 34}H1000" stroke="#B7C9A4" stroke-width="16"/>')
+    st = ''.join(f'<g class="stage" data-stage="{i}">{s}</g>' for i, s in enumerate([s1, s2, s3, s4]))
+    return (f'<svg viewBox="0 0 1000 400" role="img" aria-label="One new home, then duplexes, then townhomes, then a whole community">'
+            f'<defs><linearGradient id="cmsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{SKY1}"/><stop offset="1" stop-color="{SKY2}"/></linearGradient></defs>{ground}{st}</svg>')
+
+
+def what_icon(kind):
+    """Three small scenes for what Great Day does: buy, build, sell."""
+    base = f'<rect width="300" height="200" rx="0" fill="#F3EDE1"/><rect y="164" width="300" height="36" fill="{LAWN}"/>'
+    if kind == 'buy':
+        art_ = (f'<rect x="70" y="92" width="120" height="72" fill="#D8CAAE"/><path d="M60 96L130 62L200 96Z" fill="#7E6249"/><rect x="118" y="124" width="24" height="40" fill="#6B523C"/>'
+                f'<rect x="84" y="104" width="24" height="18" fill="#9FB1BF"/><rect x="152" y="104" width="24" height="18" fill="#9FB1BF"/>'
+                f'<rect x="214" y="96" width="6" height="68" fill="#14254A"/><rect x="200" y="78" width="84" height="40" rx="4" fill="{SUN}"/>'
+                f'<text x="242" y="104" text-anchor="middle" font-family="Archivo,Inter,Arial,sans-serif" font-weight="800" font-size="15" fill="#14254A">SOLD</text>')
+    elif kind == 'build':
+        art_ = (f'<rect x="230" y="30" width="8" height="134" fill="{SUN}"/><rect x="90" y="30" width="190" height="8" fill="{SUN}"/><rect x="236" y="38" width="30" height="16" fill="{SUN}"/>'
+                f'<rect x="120" y="38" width="2" height="40" fill="#14254A"/><rect x="96" y="78" width="50" height="8" fill="{WOODC}"/>'
+                + ''.join(f'<rect x="{x}" y="104" width="5" height="60" fill="{WOODC}"/>' for x in range(60, 200, 18))
+                + f'<rect x="56" y="100" width="148" height="6" fill="{WOODC}"/><path d="M52 104L130 70L208 104" stroke="{WOODC}" stroke-width="6" fill="none"/>')
+    else:
+        art_ = (f'<rect x="60" y="88" width="130" height="76" fill="#1E3366"/><path d="M50 92L125 52L200 92Z" fill="#14254A"/><rect x="140" y="88" width="50" height="76" fill="{WOODC}"/>'
+                f'<rect x="72" y="104" width="50" height="34" fill="#FFE6A6"/><rect x="152" y="124" width="22" height="40" fill="#14254A"/>'
+                f'<circle cx="232" cy="118" r="12" fill="#14254A"/><rect x="222" y="132" width="20" height="32" rx="8" fill="#14254A"/>'
+                f'<circle cx="262" cy="128" r="9" fill="{SUN}"/><rect x="254" y="139" width="16" height="25" rx="7" fill="{SUN}"/>')
+    return f'<svg viewBox="0 0 300 200" aria-hidden="true" class="what">{base}{art_}</svg>'

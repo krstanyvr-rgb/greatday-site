@@ -1,4 +1,4 @@
-"""Builds the Great Day Construction website (residential development direction, 2026-12-07).
+"""Builds the Great Day Developments website (residential development direction, 2026-12-07).
 
 Run:  python3 _build/build.py
 Writes every page into the repository root, which GitHub Pages serves as is. All links are relative so the
@@ -16,7 +16,7 @@ BASE = 'https://krstanyvr-rgb.github.io/greatday-site/'   # change to https://gr
 EMAIL = 'greatdayconstructionn@gmail.com'
 PHONE, PHONE_TEL = '604 832 9720', '+16048329720'
 FORM = f'https://formsubmit.co/{EMAIL}'
-V = '8'
+V = '9'
 NAV = [('index.html', 'Home'), ('about/index.html', 'About'), ('developments/index.html', 'Developments'),
        ('land/index.html', 'Land Acquisitions'), ('partnerships/index.html', 'Partnerships'), ('contact/index.html', 'Contact')]
 e = html.escape
@@ -40,7 +40,7 @@ def page(path, title, desc, body, current='', noindex=False, schema=None, intro=
 <link rel="canonical" href="{url}">
 {'<meta name="robots" content="noindex">' if noindex else ''}
 <meta name="theme-color" content="#FBF8F2">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Great Day Construction"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}img/og-development.jpg"><meta property="og:locale" content="en_CA">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Great Day Developments"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}img/og-development.jpg"><meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -54,7 +54,7 @@ def page(path, title, desc, body, current='', noindex=False, schema=None, intro=
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top"><div class="wrap">
-<a class="brand" href="{up}index.html" aria-label="Great Day Construction home"><img src="{up}img/logo-navy.webp" alt="Great Day Construction" width="720" height="355"></a>
+<a class="brand" href="{up}index.html" aria-label="Great Day Developments home"><img src="{up}img/logo-navy.webp" alt="Great Day Developments" width="720" height="355"></a>
 <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav class="nav" id="nav" aria-label="Main">{nav}<a class="btn sun" href="{up}land/index.html">Submit a property</a></nav>
 </div></header>
@@ -63,11 +63,11 @@ def page(path, title, desc, body, current='', noindex=False, schema=None, intro=
     foot = f'''</main>
 <footer class="foot"><div class="wrap">
 <div class="foot-top">
-<div><img class="footlogo" src="{up}img/logo.webp" alt="Great Day Construction" width="720" height="355" loading="lazy"><p class="footline">New homes for the Vancouver area.</p></div>
+<div><img class="footlogo" src="{up}img/logo.webp" alt="Great Day Developments" width="720" height="355" loading="lazy"><p class="footline">New homes for the Vancouver area.</p></div>
 <div><h4>Great Day</h4><ul>{''.join(f'<li><a href="{up}{h}">{l}</a></li>' for h, l in NAV)}</ul></div>
 <div><h4>Talk to us</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE_TEL}">{PHONE}</a></li><li>Burnaby, British Columbia</li><li><a href="https://www.instagram.com/greatdayconstruction/" rel="noopener">Instagram</a></li></ul></div>
 </div>
-<div class="foot-base"><span>© 2026 Great Day Construction. Vancouver area, British Columbia.</span><p>Great Day works with licensed general contractors, architects and engineers. Nothing on this site is an offer of investment or securities.</p></div>
+<div class="foot-base"><span>© 2026 Great Day Developments. Vancouver area, British Columbia.</span><p>Great Day works with licensed general contractors, architects and engineers. Nothing on this site is an offer of investment or securities.</p></div>
 </div></footer>
 <script src="{up}assets/gd.js?v={V}" defer></script>
 </body>
@@ -80,8 +80,9 @@ def page(path, title, desc, body, current='', noindex=False, schema=None, intro=
 
 
 def intro_html(up):
-    return (f'<div class="intro-screen" id="intro" aria-hidden="true">{art.intro_scene()}'
-            f'<div class="intro-copy"><img class="intro-logo" src="{up}img/logo.webp" alt="" width="720" height="355"><p class="intro-line">Building better days.</p></div>'
+    return ('<div class="intro-screen io" id="intro" aria-hidden="true"><div class="io-in">'
+            '<div class="io-swap"><span class="io-old">Old house</span><span class="io-new">New home</span><i class="io-bar"></i></div>'
+            f'<img class="io-logo" src="{up}img/logo.webp" alt="" width="720" height="355"></div>'
             '<button type="button" class="intro-skip" id="introSkip">Skip</button></div>')
 
 
@@ -105,7 +106,7 @@ def field(name, label, kind='text', req=False, full=False, opt=False, extra=''):
     return f'<label class="{cls}" for="f-{name}"><span>{e(label)}{star}</span>{ctrl}</label>'
 
 
-ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Great Day Construction", "slogan": "Building better days.",
+ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Great Day Developments", "slogan": "Building better days.",
        "url": BASE, "logo": BASE + "img/logo-navy.webp", "email": EMAIL, "telephone": PHONE_TEL,
        "description": "Vancouver area residential development company focused on thoughtful homes.",
        "address": {"@type": "PostalAddress", "addressLocality": "Burnaby", "addressRegion": "BC", "addressCountry": "CA"},
@@ -139,34 +140,45 @@ def build_section():
 
 
 def home():
+    whats = [('buy', 'We buy', 'Older houses on good lots across the Vancouver area. Fair, simple and private.'),
+             ('build', 'We build', 'Beautiful new homes, designed by architects and built by licensed general contractors.'),
+             ('sell', 'We sell', 'Brand new homes to families who want to live here. Then we do it again.')]
+    cards = ''.join(f'<article class="what-card reveal{" d" + str(i) if i else ""}">{art.what_icon(k)}<h3>{t}</h3><p>{d}</p></article>' for i, (k, t, d) in enumerate(whats))
+    grow = [('One home', 'Where we start'), ('Duplexes', 'Two homes, one lot'), ('Townhomes', 'A row of new homes'), ('Communities', 'Where we are going')]
+    labels = ''.join(f'<li data-step="{i}"><b>{t}</b><span>{d}</span></li>' for i, (t, d) in enumerate(grow))
     body = f"""
-<section class="hero rainy" id="hero">
+<section class="hx" id="hero">
   <div class="wrap">
-    <div class="hero-copy">
-      <h1 class="words"><span class="w">Building</span> <span class="swoosh"><span class="w">better</span> <span class="w">days.</span></span></h1>
-      <p class="lead">Thoughtful homes. Beautiful spaces. A brighter future for the places we call home.</p>
-      <div class="actions"><a class="btn" href="#approach">How we build <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="land/index.html">Bring us a property</a></div>
+    <div class="hx-copy">
+      <p class="hx-kicker">Great Day Developments</p>
+      <h1><span class="hl">We buy old houses.</span> <span class="hl sunline">We build new homes.</span></h1>
+      <p class="lead">A Vancouver area home builder and developer. We turn tired houses into beautiful new homes and sell them to the people who will love them.</p>
+      <div class="actions"><a class="btn sun" href="land/index.html">Selling an older home? <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="#what">See what we do</a></div>
     </div>
-    <div class="hero-art">{art.hero3()}</div>
+    <figure class="hx-art">{art.hero_morph()}</figure>
   </div>
-  <div class="ground" aria-hidden="true"></div>
 </section>
 
-{build_section()}
+<section class="band" id="what"><div class="wrap">
+  <div class="intro reveal"><h2>What we do.</h2><p class="lead">It is simple. Three things, done really well.</p></div>
+  <div class="what-grid">{cards}</div>
+</div></section>
 
-<section class="band" id="architecture"><div class="wrap">
-  <div class="intro reveal"><h2>Made for how<br>Vancouver lives.</h2><p class="muted">A concept elevation, for inspiration only. Not a Great Day project.</p></div>
-  <figure class="concept reveal" data-scrubdraw>{art.concept_elevation()}<figcaption><ul class="notes-list"><li>Roofs that shed West Coast rain</li><li>Big windows for grey winter days</li><li>A covered entry to come home to</li><li>Warm wood, honest materials</li></ul></figcaption></figure>
+<section class="band paper" id="grow"><div class="wrap">
+  <div class="intro reveal"><h2>One home first.<br>Then whole communities.</h2><p class="lead">Every home we sell funds the next one. Bigger lots, more homes, whole neighbourhoods.</p></div>
+  <div class="buildstrip grow" data-scrub><div class="buildart">{art.community()}</div>
+  <div class="stagebar"><i class="fill"></i><ol>{labels}</ol></div></div>
 </div></section>
 
 <section class="band ink" id="land"><div class="wrap">
-  <div class="intro reveal"><h2>Got an old house<br>on a good lot?</h2><p class="lead muted">That is exactly what we are looking for.</p></div>
+  <div class="intro reveal"><h2>Got an old house<br>on a good lot?</h2><p class="lead muted">That is exactly what we are looking for. Tell us about it privately. No pressure and no obligation.</p></div>
   <figure class="siteplan reveal" data-lots>{art.block_map()}</figure>
   <div class="actions reveal"><a class="btn sun" href="land/index.html">Tell us about your property <span class="arr" aria-hidden="true">→</span></a></div>
 </div></section>
 
 <section class="band" id="partnerships"><div class="wrap signrow">
-  <div class="reveal"><h2>There is room<br>on the sign.</h2><p class="lead">Architects, licensed builders, engineers and lenders. We are building our team now.</p>
+  <div class="reveal"><h2>Build with us.</h2><p class="lead">Architects, licensed builders, engineers and lenders. We are putting our team together now.</p>
+  <p class="muted">Great Day is new. Our first home is on the way, and we will show every step honestly.</p>
   <div class="actions"><a class="btn" href="partnerships/index.html">Partner with us <span class="arr" aria-hidden="true">→</span></a></div></div>
   <figure class="sign reveal d1" data-rise>{art.project_sign()}</figure>
 </div></section>
@@ -177,7 +189,7 @@ def home():
   <a class="huge small" href="mailto:{EMAIL}">{EMAIL}</a>
   <div class="actions"><a class="btn" href="contact/index.html">Send a message <span class="arr" aria-hidden="true">→</span></a></div>
 </div></section>"""
-    return page('index.html', 'Great Day Construction | Residential Development in Vancouver', 'Great Day is a Vancouver area residential development company. We buy older homes on good lots and build beautiful new homes with architects and licensed general contractors. Building better days.', body, 'index.html', schema=ORG, intro=True)
+    return page('index.html', 'Great Day Developments | We Buy Old Houses and Build New Homes in Vancouver', 'Great Day Developments buys older houses on good lots across the Vancouver area, builds beautiful new homes and sells them. One home first, then whole communities. Building better days.', body, 'index.html', schema=ORG, intro=True)
 
 
 def contact_form(depth, subject):
@@ -196,7 +208,7 @@ def about():
 <section class="band"><div class="wrap">
 <ul class="bigwords reveal"><li>Thoughtful architecture</li><li>Responsible development</li><li>Quality construction</li><li>Honest progress</li></ul>
 <p class="note reveal" style="margin-top:48px">Great Day is new. We have not completed a development yet, and we will show every step honestly as we go.</p></div></section>"""
-    return page('about/index.html', 'About Great Day Construction | Vancouver Residential Development', 'Great Day acquires properties, designs beautiful homes with architects, builds with licensed general contractors and reinvests in future developments across the Vancouver area.', body, 'about/index.html', schema=ORG)
+    return page('about/index.html', 'About Great Day Developments | Vancouver Residential Development', 'Great Day acquires properties, designs beautiful homes with architects, builds with licensed general contractors and reinvests in future developments across the Vancouver area.', body, 'about/index.html', schema=ORG)
 
 
 def developments():
@@ -223,7 +235,7 @@ def developments():
   </div></div>
 </div></section>
 <script src="../assets/developments.js?v={V}" defer></script>'''
-    return page('developments/index.html', 'Developments | Great Day Construction', 'Upcoming, active and completed Great Day residential developments across the Vancouver area, with renderings, floor plans, construction progress and photography.', body, 'developments/index.html')
+    return page('developments/index.html', 'Developments | Great Day Developments', 'Upcoming, active and completed Great Day residential developments across the Vancouver area, with renderings, floor plans, construction progress and photography.', body, 'developments/index.html')
 
 
 def land():
@@ -244,7 +256,7 @@ def land():
   <label class="field full" for="f-photos"><span>Property photographs <i>(optional, up to 5)</i></span><input type="file" id="f-photos" name="attachment" accept="image/*" multiple data-max-files="5" data-max-mb="10"></label>
   <div class="full"><button class="btn sun" type="submit">Submit property <span class="arr" aria-hidden="true">→</span></button></div><p class="fine full status" role="status"></p></form></div>
 </div></section>"""
-    return page('land/index.html', 'Sell Your Property | Land Acquisitions | Great Day Construction', 'Thinking about selling an older home or land in the Vancouver area? Great Day acquires properties to build beautiful new homes. Submit your property privately.', body, 'land/index.html')
+    return page('land/index.html', 'Sell Your Property | Land Acquisitions | Great Day Developments', 'Thinking about selling an older home or land in the Vancouver area? Great Day acquires properties to build beautiful new homes. Submit your property privately.', body, 'land/index.html')
 
 
 def partnerships():
@@ -263,7 +275,7 @@ def partnerships():
   {field('message', 'How would you like to work together', 'textarea', req=True, full=True)}
   <div class="full"><button class="btn" type="submit">Send enquiry <span class="arr" aria-hidden="true">→</span></button></div><p class="fine full status" role="status"></p></form></div>
 </div></section>"""
-    return page('partnerships/index.html', 'Development Partnerships | Great Day Construction', 'Landowners, developers, licensed general contractors, architects, engineers and financing professionals: start an exploratory conversation with Great Day about residential development in the Vancouver area.', body, 'partnerships/index.html')
+    return page('partnerships/index.html', 'Development Partnerships | Great Day Developments', 'Landowners, developers, licensed general contractors, architects, engineers and financing professionals: start an exploratory conversation with Great Day about residential development in the Vancouver area.', body, 'partnerships/index.html')
 
 
 def contact():
@@ -273,13 +285,13 @@ def contact():
   <div class="reveal"><p class="lead">Property, partnership or a future home. We reply personally.</p><p class="muted">Based in Burnaby, British Columbia.</p></div>
   <div class="formcard reveal d1">{contact_form(1, 'Website contact')}</div>
 </div></section>'''
-    return page('contact/index.html', 'Contact | Great Day Construction', f'Contact Great Day Construction, a Vancouver area residential development company. Email {EMAIL} or call {PHONE}.', body, 'contact/index.html')
+    return page('contact/index.html', 'Contact | Great Day Developments', f'Contact Great Day Developments, a Vancouver area residential development company. Email {EMAIL} or call {PHONE}.', body, 'contact/index.html')
 
 
 def thanks():
     body = '''<section class="phero" style="min-height:80vh;display:grid;align-items:center"><div class="wrap"><h1>Got it. Talk soon.</h1>
 <p class="lead">Your message is in. We read every one personally and will be in touch.</p><div class="actions"><a class="btn" href="../index.html">Back to home</a></div></div></section>'''
-    return page('thanks/index.html', 'Thank you | Great Day Construction', 'Your message is in.', body, noindex=True)
+    return page('thanks/index.html', 'Thank you | Great Day Developments', 'Your message is in.', body, noindex=True)
 
 
 OLD = ['accent-walls', 'areas', 'baseboards-trim', 'cabinet-installation', 'carpenter-burnaby', 'carpenter-coquitlam', 'carpenter-new-westminster',
@@ -293,7 +305,7 @@ def retire_old():
     for slug in OLD + ['quote']:
         target = '../contact/index.html' if slug == 'quote' else '../index.html'
         canon = BASE + ('contact/' if slug == 'quote' else '')
-        doc = f'''<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><title>Great Day Construction</title><meta name="robots" content="noindex"><link rel="canonical" href="{canon}"><meta http-equiv="refresh" content="0; url={target}"></head><body><p><a href="{target}">Continue to Great Day Construction</a></p></body></html>\n'''
+        doc = f'''<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><title>Great Day Developments</title><meta name="robots" content="noindex"><link rel="canonical" href="{canon}"><meta http-equiv="refresh" content="0; url={target}"></head><body><p><a href="{target}">Continue to Great Day Developments</a></p></body></html>\n'''
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
         open(os.path.join(ROOT, slug, 'index.html'), 'w').write(doc)
 

@@ -40,7 +40,10 @@
   // The opening: the logo's sun rises, rays burst, then the curtain lifts onto the home page. Once per visit.
   var hero = doc.getElementById('hero'), intro = doc.getElementById('intro');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function startHero() { if (hero) { hero.classList.add('drawn'); hero.classList.add('go'); } }
+  function startHero() { if (hero) { hero.classList.add('drawn'); hero.classList.add('go'); }
+    // The before and after picture starts its loop once the visitor can actually see it.
+    setTimeout(function () { doc.querySelectorAll('.morph animate').forEach(function (a) { try { a.beginElement(); } catch (e) { /* old browser: the finished home simply shows */ } }); }, 900);
+  }
   var seenIntro = false;
   try { seenIntro = sessionStorage.getItem('gd-intro') === '1'; } catch (e) { seenIntro = false; }
   if (intro && !reduce && !seenIntro) {
@@ -53,7 +56,7 @@
       setTimeout(startHero, 250);
       setTimeout(function () { intro.remove(); body.classList.remove('intro-on'); }, 950);
     };
-    setTimeout(finish, 3500);
+    setTimeout(finish, 2900);
     var skip = doc.getElementById('introSkip'); if (skip) skip.addEventListener('click', finish);
     intro.addEventListener('click', finish);
   } else {
