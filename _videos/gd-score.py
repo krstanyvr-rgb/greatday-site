@@ -69,7 +69,7 @@ def sfx(kind, seed):
     if kind == 'drop':   # a piece snapping onto the plan
         n = int(SR * 0.22); t = np.arange(n) / SR; return np.sin(2 * np.pi * (220 - 120 * t) * t) * np.exp(-t * 22) * 0.7 + band(noise(n, seed), 1500, 6000) * np.exp(-t * 70) * 0.3
     if kind in ('pop', 'word'):
-        n = int(SR * 0.16); t = np.arange(n) / SR; f = 660 if kind == 'pop' else 880; return np.sin(2 * np.pi * f * t * (1 + 0.4 * np.exp(-t * 40))) * np.exp(-t * 30) * (0.3 if kind == 'pop' else 0.26)
+        n = int(SR * 0.16); t = np.arange(n) / SR; f = 660 if kind == 'pop' else 880; return np.sin(2 * np.pi * f * t * (1 + 0.4 * np.exp(-t * 40))) * np.exp(-t * 30) * (0.45 if kind == 'pop' else 0.4) + band(noise(n, seed), 2500, 9000) * np.exp(-t * 160) * 0.35
     if kind == 'click':  # the light switch
         n = int(SR * 0.08); t = np.arange(n) / SR; return band(noise(n, seed), 2000, 8000) * np.exp(-t * 120) * 0.8 + np.sin(2 * np.pi * 3000 * t) * np.exp(-t * 90) * 0.2
     if kind in ('crane', 'clunk', 'creak'):
@@ -82,13 +82,15 @@ def sfx(kind, seed):
     if kind in ('build', 'frame', 'roof', 'finish'):
         n = int(SR * 0.5); t = np.arange(n) / SR; out = np.zeros(n)
         for j in range(3 if kind != 'finish' else 1):   # a few hammer taps
-            o = int(j * 0.13 * SR); m = n - o; tt = np.arange(m) / SR; out[o:] += (np.sin(2 * np.pi * 900 * tt) * 0.5 + band(noise(m, seed + j), 1000, 5000) * 0.6) * np.exp(-tt * 60) * 0.35
+            o = int(j * 0.13 * SR); m = n - o; tt = np.arange(m) / SR; out[o:] += (np.sin(2 * np.pi * 900 * tt) * 0.5 + band(noise(m, seed + j), 1000, 5000) * 0.6) * np.exp(-tt * 60) * 0.6
         if kind == 'finish': out += 0.2 * np.sin(2 * np.pi * 1320 * t) * np.exp(-t * 5)
         return out
     return None
 
 def main():
     film, meta_path, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
+    if len(sys.argv) > 4:   # the 3D films keep their key, tempo and turn in _videos3d/scores.json
+        for k, v in json.load(open(sys.argv[4])).items(): FILMS[k] = dict(v, dark=tuple(v['dark']) if v.get('dark') else None)
     meta = json.load(open(meta_path)); F = FILMS[film]; total = meta['total']; N = int(SR * (total + 1.5))
     mus, fx = np.zeros(N), np.zeros(N)
     beat = 60 / F['bpm']; bar = beat * 4; root = F['root']

@@ -1,0 +1,43 @@
+{
+ "gd3-sixty": {
+  "root": 60,
+  "bpm": 84,
+  "turn": 0,
+  "dark": [
+   2.9,
+   5.2
+  ],
+  "end": 16.0
+ },
+ "gd3-build": {
+  "root": 62,
+  "bpm": 104,
+  "turn": 0,
+  "dark": null,
+  "end": 14.2
+ },
+ "gd3-street": {
+  "root": 65,
+  "bpm": 96,
+  "turn": 0,
+  "dark": null,
+  "end": 14.0
+ },
+ "gd3-oldhouse": {
+  "root": 57,
+  "bpm": 92,
+  "turn": 0,
+  "dark": [
+   0.0,
+   5.0
+  ],
+  "end": 14.2
+ },
+ "gd3-days": {
+  "root": 58,
+  "bpm": 80,
+  "turn": 0,
+  "dark": null,
+  "end": 13.0
+ }
+}

@@ -16,7 +16,7 @@ BASE = 'https://krstanyvr-rgb.github.io/greatday-site/'   # change to https://gr
 EMAIL = 'greatdayconstructionn@gmail.com'
 PHONE, PHONE_TEL = '604 832 9720', '+16048329720'
 FORM = f'https://formsubmit.co/{EMAIL}'
-V = '9'
+V = '10'
 NAV = [('index.html', 'Home'), ('about/index.html', 'About'), ('developments/index.html', 'Developments'),
        ('land/index.html', 'Land Acquisitions'), ('partnerships/index.html', 'Partnerships'), ('contact/index.html', 'Contact')]
 e = html.escape
@@ -80,9 +80,8 @@ def page(path, title, desc, body, current='', noindex=False, schema=None, intro=
 
 
 def intro_html(up):
-    return ('<div class="intro-screen io" id="intro" aria-hidden="true"><div class="io-in">'
-            '<div class="io-swap"><span class="io-old">Old house</span><span class="io-new">New home</span><i class="io-bar"></i></div>'
-            f'<img class="io-logo" src="{up}img/logo.webp" alt="" width="720" height="355"></div>'
+    return ('<div class="intro-screen ld" id="intro" aria-hidden="true"><div class="ld-in">'
+            f'<img class="ld-logo" src="{up}img/logo.webp" alt="" width="720" height="355"><i class="ld-line"></i></div>'
             '<button type="button" class="intro-skip" id="introSkip">Skip</button></div>')
 
 
@@ -140,35 +139,24 @@ def build_section():
 
 
 def home():
-    whats = [('buy', 'We buy', 'Older houses on good lots across the Vancouver area. Fair, simple and private.'),
-             ('build', 'We build', 'Beautiful new homes, designed by architects and built by licensed general contractors.'),
-             ('sell', 'We sell', 'Brand new homes to families who want to live here. Then we do it again.')]
-    cards = ''.join(f'<article class="what-card reveal{" d" + str(i) if i else ""}">{art.what_icon(k)}<h3>{t}</h3><p>{d}</p></article>' for i, (k, t, d) in enumerate(whats))
-    grow = [('One home', 'Where we start'), ('Duplexes', 'Two homes, one lot'), ('Townhomes', 'A row of new homes'), ('Communities', 'Where we are going')]
-    labels = ''.join(f'<li data-step="{i}"><b>{t}</b><span>{d}</span></li>' for i, (t, d) in enumerate(grow))
+    # The story is a real-time 3D street drawn for Great Day (assets/gd3d/scene.js). Scrolling runs it.
+    chapters = [
+        (0.0, 0.15, 'Great Day Developments', 'We buy old houses.', 'Tired homes on good lots across Greater Vancouver.', ''),
+        (0.17, 0.31, '', 'Down it comes.', 'Sixty good years. Time for the next sixty.', ''),
+        (0.33, 0.70, '', 'We build new homes.', 'Designed by architects. Built by licensed general contractors. Made to last.', ''),
+        (0.72, 0.83, '', 'Then we sell them.', 'Brand new homes for the families who will live in them.', ''),
+        (0.85, 1.0, '', 'One home first. Then whole communities.', 'This is where Great Day is going. Our first home is on the way.',
+         '<div class="actions"><a class="btn sun" href="land/index.html">Selling an older home? <span class="arr" aria-hidden="true">→</span></a><a class="btn light" href="partnerships/index.html">Build with us</a></div>'),
+    ]
+    steps = ''.join(f'''<div class="chapter" data-chapter data-from="{a}" data-to="{b}"{' style="--i:%d"' % i}><div class="chapter-card">{f'<p class="chapter-kicker">{k}</p>' if k else ''}{'<h1>' if i == 0 else '<h2>'}{h}{'</h1>' if i == 0 else '</h2>'}<p>{t}</p>{extra}</div></div>''' for i, (a, b, k, h, t, extra) in enumerate(chapters))
+    stills = ''.join(f'<img src="img/story-{i}.webp" alt="" width="1600" height="1000" loading="{"eager" if i == 0 else "lazy"}">' for i in range(5))
     body = f"""
-<section class="hx" id="hero">
-  <div class="wrap">
-    <div class="hx-copy">
-      <p class="hx-kicker">Great Day Developments</p>
-      <h1><span class="hl">We buy old houses.</span> <span class="hl sunline">We build new homes.</span></h1>
-      <p class="lead">A Vancouver area home builder and developer. We turn tired houses into beautiful new homes and sell them to the people who will love them.</p>
-      <div class="actions"><a class="btn sun" href="land/index.html">Selling an older home? <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="#what">See what we do</a></div>
-    </div>
-    <figure class="hx-art">{art.hero_morph()}</figure>
-  </div>
+<section class="story" id="story" aria-label="What Great Day Developments does">
+  <div class="story-stage"><canvas id="world" aria-hidden="true"></canvas><div class="story-stills" aria-hidden="true">{stills}</div><div class="story-shade" aria-hidden="true"></div>
+    <div class="story-steps">{steps}</div>
+    <p class="story-hint" aria-hidden="true">Scroll</p></div>
+  <div class="story-marks" aria-hidden="true">{''.join('<i></i>' for _ in chapters)}</div>
 </section>
-
-<section class="band" id="what"><div class="wrap">
-  <div class="intro reveal"><h2>What we do.</h2><p class="lead">It is simple. Three things, done really well.</p></div>
-  <div class="what-grid">{cards}</div>
-</div></section>
-
-<section class="band paper" id="grow"><div class="wrap">
-  <div class="intro reveal"><h2>One home first.<br>Then whole communities.</h2><p class="lead">Every home we sell funds the next one. Bigger lots, more homes, whole neighbourhoods.</p></div>
-  <div class="buildstrip grow" data-scrub><div class="buildart">{art.community()}</div>
-  <div class="stagebar"><i class="fill"></i><ol>{labels}</ol></div></div>
-</div></section>
 
 <section class="band ink" id="land"><div class="wrap">
   <div class="intro reveal"><h2>Got an old house<br>on a good lot?</h2><p class="lead muted">That is exactly what we are looking for. Tell us about it privately. No pressure and no obligation.</p></div>
@@ -188,8 +176,9 @@ def home():
   <a class="huge" href="tel:{PHONE_TEL}">{PHONE}</a>
   <a class="huge small" href="mailto:{EMAIL}">{EMAIL}</a>
   <div class="actions"><a class="btn" href="contact/index.html">Send a message <span class="arr" aria-hidden="true">→</span></a></div>
-</div></section>"""
-    return page('index.html', 'Great Day Developments | We Buy Old Houses and Build New Homes in Vancouver', 'Great Day Developments buys older houses on good lots across the Vancouver area, builds beautiful new homes and sells them. One home first, then whole communities. Building better days.', body, 'index.html', schema=ORG, intro=True)
+</div></section>
+<script type="module" src="assets/gd3d/story.js?v={V}"></script>"""
+    return page('index.html', 'Great Day Developments | We Buy Old Houses and Build New Homes in Vancouver', 'Great Day Developments buys older houses on good lots across Greater Vancouver, builds beautiful new homes and sells them. One home first, then whole communities. Building better days.', body, 'index.html', schema=ORG, intro=True)
 
 
 def contact_form(depth, subject):
