@@ -1,0 +1,18 @@
+{
+  "checked": "2026-12-05",
+  "canvas": [1080, 1920],
+  "note": "Published margins differ between sources and the apps change. Treat these as the working numbers and re-check them when a platform redesigns. Every figure is for a 1080 by 1920 frame.",
+  "platforms": {
+    "instagram_reels": { "top": 269, "bottom": 672, "left": 65, "right": 65, "source": "Meta Reels safe zone of 14% top, 35% bottom, 6% each side, as reported by socialync.io and hopperhq.com, read 2026-12-05" },
+    "facebook_reels": { "top": 269, "bottom": 672, "left": 65, "right": 65, "source": "Same Meta Reels zone. socialync.io notes Meta has not confirmed it separately for Facebook" },
+    "youtube_shorts": { "top": 288, "bottom": 672, "left": 48, "right": 192, "source": "Google's Shorts margins as reported by socialync.io, read 2026-12-05" },
+    "tiktok": { "top": 108, "bottom": 320, "left": 60, "right": 120, "source": "ignitesocialmedia.com, read 2026-12-05" }
+  },
+  "hard": { "top": 220, "bottom": 420, "left": 48, "right": 120, "source": "The tightest zone any source agrees is covered: Meta's 220 top and 420 bottom from ignitesocialmedia.com, TikTok's 120 right. Words here are a FAIL" },
+  "text_safe": { "x0": 65, "x1": 888, "y0": 288, "y1": 1248, "source": "Inside every published margin above at once. Words outside it are a WARNING" },
+  "crops": {
+    "grid_3x4": { "y0": 240, "y1": 1680, "source": "Instagram profile grid shows a centred 3:4 crop, losing 240 px top and bottom (hopperhq.com, socialbu.com)" },
+    "feed_4x5": { "y0": 285, "y1": 1635, "source": "Older 4:5 feed preview, still quoted by invideo.io" },
+    "feed_measured": { "y0": 110, "y1": 1810, "header_bottom": 240, "source": "Measured from the owner's own iPhone screenshot of Infinite Customer Glitch in the home feed, 2026-12-05. The account name and audio line sit over the top 130 px of what is shown" }
+  }
+}
